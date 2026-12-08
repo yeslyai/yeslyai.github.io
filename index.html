@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yesly calls your leads and gets the yes</title>
+<meta name="description" content="Yesly is an AI sales caller being built in South Africa. Try a demo call. Not on sale yet.">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:#0f3d2e; --deep:#0a2a20; --ink:#0c2219; --white:#fff; --mist:#eef3ef; --line:#d6e2da;
+    --soft:#4b6157; --pale:#bcd3c5; --mint:#b9f6ca; --sun:#f6c431; --gold:#e0a800;
+    --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:112px;
+    --display:"Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { font:400 17px/1.6 "DM Sans", "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--white); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1, h2, h3 { font-family:var(--display); font-optical-sizing:auto; text-wrap:balance; }
+  h2 { font-size:clamp(36px, 4.4vw, 56px); line-height:1.02; font-weight:700; letter-spacing:-.03em; }
+  h3 { font-size:21px; line-height:1.25; font-weight:600; letter-spacing:-.015em; }
+  button { font:inherit; cursor:pointer; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--sun); outline-offset:3px; }
+  .wrap { width:min(1160px, 100% - 48px); margin-inline:auto; }
+  .lead { font-size:19px; line-height:1.55; max-width:32em; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  /* nav: always green, so the yellow wordmark always sits on green */
+  nav { position:sticky; top:0; z-index:10; background:#0f3d2ef2; color:var(--white); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  nav .wrap { display:flex; align-items:center; gap:var(--s1); height:64px; }
+  nav a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; font-size:15px; color:var(--pale); border-radius:10px; transition:color .2s, background .2s; }
+  nav a:hover { color:var(--white); background:#ffffff12; }
+  .logo { margin-right:auto; padding:0 !important; gap:10px; font:700 23px var(--display); letter-spacing:-.035em; color:var(--sun) !important; background:none !important; }
+  .logo svg { width:22px; height:22px; }
+  nav .go { color:var(--deep); background:var(--mint); font-weight:500; margin-left:var(--s1); }
+  nav .go:hover { color:var(--deep); background:#d3fadd; }
+  .progress { position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--sun); transform-origin:left; transform:scaleX(0); }
+  @media (max-width:760px) { nav .mid { display:none; } }
+
+  /* buttons: one shape, used twice */
+  .btn { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:12px; font-weight:500; text-decoration:none; transition:background .2s, transform .2s var(--ease); }
+  .btn.main { background:var(--mint); color:var(--deep); }
+  .btn.main:hover { background:#d3fadd; transform:translateY(-1px); }
+  .btn.text { padding:0 4px; color:var(--white); text-decoration:underline; text-decoration-color:#ffffff59; text-underline-offset:6px; }
+  .btn.text:hover { text-decoration-color:var(--sun); }
+
+  /* hero: the phone is the star */
+  .hero { position:relative; background:var(--forest); color:var(--white); isolation:isolate; overflow-x:clip; }
+  .hero .wrap { display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s5); padding:var(--s6) 0 0; }
+  @media (min-width:980px) {
+    .hero .wrap { grid-template-columns:1fr 400px; align-items:start; column-gap:var(--s5); padding-top:96px; }
+    .hero .copy { padding-top:56px; }
+    .hero .device { translate:0 128px; margin-top:-24px; position:relative; z-index:3; }
+    .hero .copy { padding-bottom:var(--s5); }
+  }
+  h1 { font-size:clamp(50px, 6.6vw, 92px); line-height:.96; font-weight:700; letter-spacing:-.035em; max-width:9.5em; }
+  .hl { position:relative; white-space:nowrap; }
+  .hl::after { content:""; position:absolute; left:.02em; right:.3em; bottom:-.05em; height:.08em; border-radius:2px; background:var(--sun); transform-origin:left; animation:draw .9s var(--ease) .7s backwards; }
+  @keyframes draw { from { transform:scaleX(0); } }
+  .hero .lead { color:var(--pale); margin:var(--s4) 0; max-width:30em; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); }
+  .status { display:flex; align-items:center; gap:10px; margin-top:var(--s5); padding-top:var(--s3); border-top:1px solid #ffffff1f; font-size:15px; color:var(--pale); max-width:30em; }
+  .status i { flex:none; width:8px; height:8px; border-radius:50%; background:var(--sun); }
+  .copy > * { animation:up .8s var(--ease) backwards; }
+  .copy > :nth-child(2) { animation-delay:.08s; } .copy > :nth-child(3) { animation-delay:.16s; } .copy > :nth-child(4) { animation-delay:.24s; }
+  .device { animation:up 1s var(--ease) .2s backwards; }
+  @keyframes up { from { opacity:0; transform:translateY(24px); } }
+
+  /* ring lines behind the phone while it rings */
+  .device { position:relative; justify-self:center; width:min(380px, 100%); }
+  .rings { position:absolute; left:50%; top:280px; z-index:-1; pointer-events:none; }
+  .rings i { position:absolute; left:0; top:0; width:var(--r); height:var(--r); margin:calc(var(--r) / -2); border-radius:50%; border:1px solid #ffffff17; }
+  .hero:has([data-phase=ringing]) .rings i { animation:ripple 2.6s var(--ease) infinite; animation-delay:var(--d); }
+  @keyframes ripple { 0% { scale:.8; opacity:0; } 30% { opacity:1; } 100% { scale:1.15; opacity:0; } }
+
+  /* the phone */
+  .phone { width:min(380px, 100%); height:760px; padding:11px; border-radius:58px; background:#06140f;
+           box-shadow:0 0 0 1px #ffffff26, inset 0 0 0 2px #1b3a2e, 0 70px 120px -50px #000000b3; }
+  .screen { position:relative; height:100%; border-radius:47px; background:#fbfcfb; color:var(--ink); overflow:hidden; display:flex; flex-direction:column; padding:14px 18px 10px; }
+  .island { position:absolute; left:50%; top:10px; translate:-50%; width:108px; height:30px; border-radius:20px; background:#06140f; }
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:2px 16px 0; height:26px; font-size:14px; font-weight:600; }
+  .bar svg { width:42px; height:12px; }
+  .caller { text-align:center; margin-top:28px; }
+  .avatar { width:68px; height:68px; margin:0 auto 12px; border-radius:50%; background:var(--forest); color:var(--white); display:grid; place-items:center; font:700 28px var(--display); }
+  .caller strong { display:block; font:600 22px/1.2 var(--display); letter-spacing:-.02em; }
+  .caller span { font-size:14px; color:var(--soft); }
+  [data-timer] { font-variant-numeric:tabular-nums; }
+  .stage { position:relative; height:64px; margin:12px 0 16px; flex:none; }
+  [data-wave] { display:flex; align-items:center; justify-content:center; gap:4px; height:100%; color:var(--gold); transition:opacity .3s; }
+  [data-wave] i { flex:1; max-width:3px; height:100%; border-radius:3px; background:currentColor; transform:scaleY(.06); }
+  .yes { position:absolute; inset:0; display:grid; place-items:center; font:700 58px var(--display); letter-spacing:-.03em; color:var(--gold); opacity:0; pointer-events:none; }
+  [data-phase=won] [data-wave] { opacity:0; }
+  [data-phase=won] .yes { animation:yes .9s var(--ease) forwards; }
+  @keyframes yes { 0% { opacity:0; scale:.4; filter:blur(8px); } 60% { opacity:1; scale:1.1; filter:blur(0); text-shadow:0 0 30px #f6c431aa; } 100% { opacity:1; scale:1; text-shadow:0 6px 24px #f6c43159; } }
+  .burst { position:absolute; left:50%; top:50%; pointer-events:none; }
+  .burst i { position:absolute; width:7px; height:7px; margin:-3.5px; border-radius:50%; background:var(--sun); opacity:0; }
+  .burst i:nth-child(even) { width:5px; height:5px; margin:-2.5px; }
+  [data-phase=won] .burst i { opacity:1; transform:translate(calc(cos(var(--a)) * 100px), calc(sin(var(--a)) * 30px)); animation:spark .8s var(--ease) .2s backwards; }
+  @keyframes spark { from { opacity:0; transform:translate(0, 0) scale(.2); } }
+  [data-captions] { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; display:flex; flex-direction:column; gap:8px; }
+  [data-phase=live] [data-captions], [data-phase=won] [data-captions], [data-phase=lost] [data-captions] {
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 36px); mask-image:linear-gradient(to bottom, transparent, #000 36px); }
+  [data-captions] p { max-width:86%; padding:9px 14px; border-radius:18px; font-size:15px; line-height:1.45; animation:rise .3s var(--ease); }
+  [data-captions] p:first-child { margin-top:auto; }
+  @keyframes rise { from { opacity:0; translate:0 8px; } }
+  .kevin { background:var(--mist); align-self:flex-start; border-bottom-left-radius:6px; }
+  .you { background:var(--forest); color:var(--white); align-self:flex-end; border-bottom-right-radius:6px; }
+  .hint { align-self:center; text-align:center; color:var(--soft); }
+  [data-captions] .result { max-width:100%; align-self:stretch; text-align:center; font-weight:500; background:var(--mint); border-radius:12px; }
+  [data-captions] .result.lost { background:var(--mist); color:var(--soft); }
+  [data-replies] { display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-end; gap:8px; min-height:112px; padding-top:14px; flex:none; }
+  [data-replies] button { min-height:44px; padding:0 15px; border-radius:14px; border:1px solid var(--line); background:var(--white); color:var(--ink); font-size:15px; transition:border-color .2s, background .2s; }
+  [data-replies] button:hover { border-color:var(--forest); background:var(--mist); }
+  [data-replies] .answer, [data-replies] .again { width:100%; min-height:54px; border:0; background:var(--forest); color:var(--white); font-weight:600; font-size:16px; }
+  [data-replies] .answer:hover, [data-replies] .again:hover { background:#1f5a40; }
+  [data-replies] .answer { animation:ring 1.6s var(--ease) infinite; }
+  @keyframes ring { 0%, 100% { box-shadow:0 0 0 0 #0f3d2e55; } 50% { box-shadow:0 0 0 8px #0f3d2e00; } }
+  .home { width:118px; height:5px; border-radius:3px; background:#06140f; margin:12px auto 0; flex:none; }
+  .fine { font-size:14px; color:var(--soft); text-align:center; margin-top:var(--s2); }
+  @media (max-width:979px) {
+    .hero .wrap { padding-bottom:var(--s5); }
+    .device .fine { color:var(--pale); }
+    .phone { height:680px; }
+    .rings { display:none; }
+  }
+
+  /* focus groups: hover one, the rest blur */
+  .fi { transition:transform .5s var(--ease), filter .4s var(--ease), opacity .4s var(--ease); }
+  @media (hover:hover) and (pointer:fine) {
+    .fg:has(.fi:hover) > .fi:not(:hover) { filter:blur(2.5px); opacity:.4; }
+    .fg > .fi:hover { transform:translateY(-6px); }
+  }
+  .fg.touching > .fi:not(.on) { filter:blur(1.5px); opacity:.45; }
+  .fg.touching > .fi.on { transform:translateY(-4px); }
+
+  section { padding:var(--s6) 0; }
+
+  /* how it works: one line, four stops */
+  #how { padding-top:calc(var(--s6) + 24px); }
+  #how h2 { max-width:9em; }
+  #how .lead { color:var(--soft); margin-top:var(--s3); max-width:28em; }
+  .flow { list-style:none; position:relative; display:grid; gap:var(--s4); margin-top:var(--s5); }
+  .flow::before { content:""; position:absolute; background:var(--line); }
+  .stop { position:relative; }
+  .node { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--white); border:1px solid var(--forest); color:var(--forest); font:700 17px var(--display); position:relative; z-index:1; transition:background .3s, color .3s, border-color .3s; }
+  .stop:hover .node, .stop.on .node { background:var(--sun); border-color:var(--sun); color:var(--ink); }
+  .stop h3 { margin:var(--s3) 0 var(--s1); }
+  .stop p { color:var(--soft); font-size:16px; max-width:22em; }
+  .stop q { display:block; margin-top:var(--s2); font-size:15px; color:var(--forest); font-weight:500; quotes:none; }
+  @media (min-width:900px) {
+    .flow { grid-template-columns:repeat(4, 1fr); gap:var(--s4); }
+    .flow::before { left:20px; right:0; top:20px; height:1px; }
+    .stop::after { content:""; position:absolute; top:16px; right:calc(var(--s4) / 2 - 4px); width:8px; height:8px; border-top:1px solid var(--forest); border-right:1px solid var(--forest); rotate:45deg; }
+    .stop:last-child::after { display:none; }
+  }
+  @media (max-width:899px) {
+    .flow::before { left:20px; top:20px; bottom:20px; width:1px; }
+    .stop { padding-left:64px; }
+    .node { position:absolute; left:0; top:0; }
+    .stop h3 { margin-top:7px; }
+  }
+
+  /* call rules: a rulebook */
+  .rulebook { background:var(--deep); color:var(--white); }
+  .rulebook .wrap { display:grid; gap:var(--s5); }
+  .rulebook .lead { color:var(--pale); margin-top:var(--s3); max-width:20em; }
+  @media (min-width:980px) { .rulebook .wrap { grid-template-columns:360px 1fr; } .rulebook .side { position:sticky; top:120px; align-self:start; } }
+  .rules { list-style:none; border-bottom:1px solid #ffffff1f; }
+  .rule { display:grid; grid-template-columns:88px 1fr; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid #ffffff1f; }
+  .rule b { font:700 64px/.85 var(--display); color:var(--sun); letter-spacing:-.04em; }
+  .rule h3 { font-size:clamp(21px, 2.2vw, 26px); color:var(--white); }
+  .rule p { color:var(--pale); margin-top:var(--s1); max-width:34em; }
+  @media (max-width:599px) { .rule { grid-template-columns:56px 1fr; gap:var(--s2); padding:var(--s3) 0; } .rule b { font-size:44px; } }
+
+  /* packages: a comparison table */
+  #packages .lead { color:var(--soft); margin-top:var(--s3); }
+  .plans { display:grid; margin-top:var(--s5); }
+  .col { display:flex; flex-direction:column; }
+  .c { display:flex; align-items:center; min-height:56px; padding:0 var(--s3); border-top:1px solid var(--line); font-size:15px; }
+  .c.h { min-height:72px; border-top:0; font:600 22px var(--display); letter-spacing:-.02em; }
+  .c.n { min-height:148px; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; }
+  .c.n strong { font:700 64px/1 var(--display); letter-spacing:-.04em; color:var(--forest); }
+  .c.n strong small { font:400 15px "DM Sans", sans-serif; letter-spacing:0; color:var(--soft); margin-left:8px; }
+  .dots { display:grid; grid-template-columns:repeat(25, 6px); gap:4px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .3s; }
+  .dots i.f { background:var(--forest); }
+  .col:hover .dots i.f, .col.on .dots i.f { background:var(--gold); }
+  .labels .c { color:var(--soft); padding-left:0; }
+  .ok { width:22px; height:22px; border-radius:50%; background:var(--forest); display:grid; place-items:center; }
+  .ok::before { content:""; width:9px; height:5px; border-left:2px solid var(--white); border-bottom:2px solid var(--white); rotate:-45deg; translate:0 -1px; }
+  .no { width:14px; height:1px; background:#9fb5a8; }
+  .col.pro { background:var(--forest); color:var(--white); border-radius:20px; margin:-20px 0; padding:20px 0; }
+  .pro .c { border-color:#ffffff1f; } .pro .c.h { color:var(--white); }
+  .pro .c.n strong { color:var(--sun); } .pro .c.n strong small { color:var(--pale); }
+  .pro .dots i { background:#ffffff26; } .pro .dots i.f { background:var(--sun); }
+  .pro .ok { background:var(--sun); } .pro .ok::before { border-color:var(--ink); }
+  .note { font-size:15px; color:var(--soft); margin-top:var(--s5); }
+  @media (min-width:900px) {
+    .plans { grid-template-columns:1.1fr 1fr 1fr 1fr; }
+    .plans > .labels { pointer-events:none; }
+  }
+  @media (max-width:899px) {
+    .plans { gap:var(--s3); }
+    .labels { display:none; }
+    .col { border:1px solid var(--line); border-radius:20px; padding:var(--s1) 0; }
+    .col.pro { margin:0; padding:var(--s1) 0; border-color:var(--forest); }
+    .c[data-l] { justify-content:space-between; gap:var(--s2); }
+    .c[data-l]::before { content:attr(data-l); color:var(--soft); }
+    .pro .c[data-l]::before { color:var(--pale); }
+    .c.n { min-height:120px; }
+  }
+
+  /* close */
+  .close { background:var(--forest); color:var(--white); padding:var(--s6) 0 0; }
+  .close > .wrap { display:grid; gap:var(--s4); padding-bottom:var(--s6); }
+  @media (min-width:900px) { .close > .wrap { grid-template-columns:1.2fr 1fr; align-items:end; } }
+  .close h2 { font-size:clamp(48px, 7vw, 104px); line-height:.94; letter-spacing:-.04em; }
+  .close .lead { color:var(--pale); margin-bottom:var(--s4); }
+  footer { border-top:1px solid #ffffff1f; padding:var(--s3) 0; font-size:14px; color:var(--pale); }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:var(--s2); flex-wrap:wrap; padding:0; }
+  footer b { font:700 19px var(--display); letter-spacing:-.03em; color:var(--sun); margin-right:6px; }
+
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    [data-phase=won] .yes { opacity:1; }
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f6c431"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0f3d2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>yesly</a>
+    <a class="mid" href="#how">How it works</a>
+    <a class="mid" href="#rules">Call rules</a>
+    <a class="mid" href="#packages">Packages</a>
+    <a class="go" href="#demo">Try the demo</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Yesly calls your leads and gets <span class="hl">the yes.</span></h1>
+      <p class="lead">A friendly AI sales caller for small businesses. It chats like a person, tells people it's an AI before it pitches, and takes no for an answer.</p>
+      <div class="actions">
+        <a class="btn main" href="#demo">Answer the demo call</a>
+        <a class="btn text" href="#how">How it works</a>
+      </div>
+      <p class="status"><i></i>Not on sale yet. Being built and tested in South Africa.</p>
+    </div>
+    <div class="device" id="demo">
+      <div class="rings" aria-hidden="true"><i style="--r:440px;--d:0s"></i><i style="--r:600px;--d:.5s"></i><i style="--r:760px;--d:1s"></i></div>
+      <div class="phone">
+        <div class="screen" data-call>
+          <div class="island" aria-hidden="true"></div>
+          <div class="bar" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 42 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#0c2219"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0c2219"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#0c2219"/><rect x="21" y="1" width="19" height="10" rx="3" fill="none" stroke="#0c2219"/><rect x="23" y="3" width="12" height="6" rx="1.5" fill="#0c2219"/></svg></div>
+          <div class="caller">
+            <div class="avatar" aria-hidden="true">K</div>
+            <strong>Kevin, Clear View</strong>
+            <span><span data-state></span> <span data-timer>00:00</span></span>
+          </div>
+          <div class="stage"><div data-wave aria-hidden="true"></div><div class="yes" aria-hidden="true">YES</div><div class="burst" aria-hidden="true"><i style="--a:22deg"></i><i style="--a:67deg"></i><i style="--a:112deg"></i><i style="--a:157deg"></i><i style="--a:202deg"></i><i style="--a:247deg"></i><i style="--a:292deg"></i><i style="--a:337deg"></i></div></div>
+          <div data-captions aria-live="polite"></div>
+          <div data-replies></div>
+          <div class="home" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="fine">Scripted demo with a made-up business. Nothing is dialled.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="how">
+  <div class="wrap">
+    <h2>From your price list to a payment link</h2>
+    <p class="lead">This is what we are building and testing now.</p>
+    <ol class="flow fg">
+      <li class="stop fi"><span class="node">1</span><h3>It learns your business</h3><p>Your prices, area, hours and the questions people always ask.</p><q>You approve the script first.</q></li>
+      <li class="stop fi"><span class="node">2</span><h3>It finds leads</h3><p>Public business listings only, never private numbers.</p><q>Anyone who said no before is skipped.</q></li>
+      <li class="stop fi"><span class="node">3</span><h3>It makes the call</h3><p>A hello, who's calling and why, then a heads-up that it's an AI.</p><q>"Is it OK if I tell you a bit more?"</q></li>
+      <li class="stop fi"><span class="node">4</span><h3>It confirms by email</h3><p>The offer and your own payment link go out after the call.</p><q>The money goes straight to you.</q></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="rulebook">
+  <div class="wrap">
+    <div class="side">
+      <h2>Call rules</h2>
+      <p class="lead">Built into the code, not left to the AI's memory.</p>
+    </div>
+    <ol class="rules fg">
+      <li class="rule fi"><b aria-hidden="true">1</b><div><h3>It says it's an AI before it pitches.</h3><p>After hello and who's calling, it asks if it's OK to tell you more. Nothing is sold before that.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">2</b><div><h3>Ask if it's a real person and it tells you the truth.</h3><p>Every time, in plain words.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">3</b><div><h3>Say no and the call ends.</h3><p>The number goes on a do-not-call list and isn't dialled again.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">4</b><div><h3>It only calls at decent hours.</h3><p>Weekdays 08:00 to 20:00 and Saturdays 09:00 to 13:00. Never on Sundays or public holidays.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">5</b><div><h3>No card numbers, bank details or passwords over the phone.</h3><p>Payment goes through your own link, by email, after the call.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <h2>Packages, coming soon</h2>
+    <p class="lead">Three sizes are planned. Prices come after testing.</p>
+    <div class="plans fg">
+      <div class="col labels" aria-hidden="true">
+        <div class="c h"></div><div class="c n">Calls a day</div><div class="c">Price</div>
+        <div class="c">Finds leads and makes the calls</div><div class="c">Emails the offer and payment link</div>
+        <div class="c">Up to 3 products or offers</div><div class="c">Weekly report on your calls</div>
+        <div class="c">Syncs with your CRM</div><div class="c">Second phone number</div>
+      </div>
+      <div class="col fi">
+        <div class="c h">Starter</div>
+        <div class="c n"><strong>10<small>calls a day</small></strong><div class="dots" data-dots="10"></div></div>
+        <div class="c" data-l="Price">Set after testing</div>
+        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Up to 3 products or offers"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c" data-l="Weekly report on your calls"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c" data-l="Syncs with your CRM"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c" data-l="Second phone number"><span class="no" role="img" aria-label="Not included"></span></div>
+      </div>
+      <div class="col fi">
+        <div class="c h">Growth</div>
+        <div class="c n"><strong>30<small>calls a day</small></strong><div class="dots" data-dots="30"></div></div>
+        <div class="c" data-l="Price">Set after testing</div>
+        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Up to 3 products or offers"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Weekly report on your calls"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Syncs with your CRM"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c" data-l="Second phone number"><span class="no" role="img" aria-label="Not included"></span></div>
+      </div>
+      <div class="col pro fi">
+        <div class="c h">Pro</div>
+        <div class="c n"><strong>50<small>calls a day</small></strong><div class="dots" data-dots="50"></div></div>
+        <div class="c" data-l="Price">Set after testing</div>
+        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Up to 3 products or offers"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Weekly report on your calls"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Syncs with your CRM"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Second phone number"><span class="ok" role="img" aria-label="Included"></span></div>
+      </div>
+    </div>
+    <p class="note">What's in each package is planned and may change before launch.</p>
+  </div>
+</section>
+</main>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Not on sale yet.</h2>
+    <div>
+      <p class="lead">We're testing the calls first. When there's something real to try, sign-ups open here.</p>
+      <a class="btn main" href="#demo">Answer the demo call</a>
+    </div>
+  </div>
+  <footer><div class="wrap"><span><b>yesly</b> 2026</span><span>Built in South Africa</span></div></footer>
+</section>
+
+<script src="call.js"></script>
+<script>
+(() => {
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const bar = document.querySelector(".progress");
+
+  document.querySelectorAll("[data-dots]").forEach(d => {
+    for (let i = 0; i < 50; i++) { const dot = document.createElement("i"); if (i < +d.dataset.dots) dot.className = "f"; d.append(dot); }
+  });
+
+  // phones: the item nearest the middle of the screen is highlighted; a tap also picks one
+  const groups = [...document.querySelectorAll(".fg")];
+  let tapped = null;
+  function touchFocus(){
+    const mid = innerHeight / 2;
+    groups.forEach(g => {
+      const items = [...g.querySelectorAll(":scope > .fi")];
+      let best = null, gap = innerHeight * .22;
+      items.forEach(it => { const r = it.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < gap) { gap = d; best = it; } });
+      if (tapped && g.contains(tapped)) { const r = tapped.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) best = tapped; else tapped = null; }
+      items.forEach(it => it.classList.toggle("on", it === best));
+      g.classList.toggle("touching", !!best);
+    });
+  }
+  if (!finePointer) groups.forEach(g => g.addEventListener("click", e => { const it = [...g.querySelectorAll(":scope > .fi")].find(c => c.contains(e.target)); if (it) { tapped = it; touchFocus(); } }));
+
+  let ticking = false;
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    if (!finePointer) touchFocus();
+    ticking = false;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener("resize", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

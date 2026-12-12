@@ -2,5 +2,6 @@
 // While "action" is empty, the form on the site says sign-ups open soon and sends nothing.
 window.YESLY_FORM = {
   action: "",
-  fields: { name: "", business: "", email: "", sell: "", consent: "" }
+  fields: { name: "", business: "", email: "", sell: "", consent: "",
+            phone: "", callOk: "" }
 };

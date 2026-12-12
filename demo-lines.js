@@ -19,5 +19,6 @@ window.YESLY_LINES = {
   "recorded": "Yes, every call is recorded, and you can ask for a copy any time. Shall I carry on?",
   "stop": "Sorry to bother you, I've taken you off our list. Have a good day.",
   "pardon": "Sorry, the line's a bit faint. Could you say that again?",
-  "pardon2": "Sorry, I'm still not catching you. You can also tap an answer on your screen."
+  "pardon2": "Sorry, I'm still not catching you. You can also tap an answer on your screen.",
+  "sample": "Ah, I should say, this is just a short sample call, so I only follow a few answers here. On a real call, I'd answer that, or Ridhwaan would email you. You can email info at yesly dot co dot za, or tap an answer on your screen."
 };

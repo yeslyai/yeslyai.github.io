@@ -153,7 +153,7 @@
     let next = FLOW[stage].on[kindOf(text)] || FLOW[stage].on._;
     if (next === "pardon") {
       pardons++;
-      if (pardons > 1) next = "pardon2";
+      if (pardons > 1) next = "sample";  // an off-script question: say it's a short sample, never sound broken
     } else pardons = 0;
     say(next, mine);
   }

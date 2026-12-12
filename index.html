@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yesly finds your leads, calls them and closes your deals</title>
-<meta name="description" content="Yesly is an AI salesperson for South African businesses. It finds your leads, calls them and closes the deal on the call. Answer the demo call. Coming soon.">
+<title>Yesly: Kevin answers the calls you miss and closes the sale</title>
+<meta name="description" content="Kevin is an AI salesperson for South African businesses. He answers the calls you miss, calls back the people who asked, gives your standard prices and closes the sale on the call. Free one-week trial. Coming soon.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2334b96f'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230b2a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@
   button { font:inherit; cursor:pointer; }
   a { color:inherit; }
   :focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
-  .rulebook :focus-visible, .close :focus-visible, .side-b :focus-visible, .pro :focus-visible { outline-color:var(--sun); }
+  .rulebook :focus-visible, .close :focus-visible, .side-b :focus-visible, .pro :focus-visible, .line :focus-visible, .way.pick :focus-visible { outline-color:var(--sun); }
   .wrap { width:min(1160px, 100% - 48px); margin-inline:auto; }
   .lead { font-size:19px; line-height:1.55; max-width:32em; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -159,6 +159,7 @@
 
   /* why: the job nobody gets to, side by side */
   #why { padding-top:calc(var(--s6) + 40px); }
+  #ways { padding-top:calc(var(--s6) + 40px); }
   #why h2 { max-width:12em; }
   #why .lead { color:var(--soft); margin-top:var(--s3); }
   .versus { display:grid; gap:var(--s3); margin-top:var(--s5); }
@@ -224,10 +225,54 @@
   .c.n strong { font:800 64px/1 var(--display); letter-spacing:-.04em; color:var(--g); }
   .c.n strong small { font:400 15px var(--display); letter-spacing:0; color:var(--soft); margin-left:8px; }
   .c.soon { font-weight:700; color:var(--g); }
-  .dots { display:grid; grid-template-columns:repeat(25, 6px); gap:4px; }
-  .dots i { width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .3s; }
-  .dots i.f { background:var(--g); }
-  .col:hover .dots i.f, .col.on .dots i.f { background:var(--gold); }
+  .c.n span { font-size:15px; color:var(--soft); max-width:16em; }
+  .pro .c.n span { color:var(--pale); }
+  .c.n strong { font-size:clamp(44px, 4.4vw, 60px); white-space:nowrap; }
+  .c.n strong small { display:block; margin:8px 0 0 !important; }
+
+  /* setup: three ways to send calls to Kevin */
+  #setup .lead { color:var(--soft); margin-top:var(--s3); }
+  .ways { display:grid; gap:var(--s3); margin-top:var(--s5); }
+  @media (min-width:900px) { .ways { grid-template-columns:repeat(3, 1fr); } }
+  .way { padding:var(--s4) var(--s4) var(--s3); border-radius:24px; background:var(--mist); }
+  .way h3 { font-size:24px; margin-bottom:var(--s2); }
+  .way p { color:var(--soft); font-size:16px; }
+  .way .route { display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px; margin-bottom:var(--s3); font-size:13px; font-weight:700; color:var(--g); }
+  .way .route i { flex:0 0 14px; height:1px; background:#9fb5a8; }
+  .way .route b { display:inline-grid; place-items:center; min-height:30px; padding:0 11px; border-radius:99px; background:var(--white); white-space:nowrap; }
+  .way .route b.k { background:var(--sun); color:var(--ink); }
+  .way.pick { background:var(--g); color:var(--white); }
+  .way.pick p { color:var(--pale); } .way.pick .route { color:var(--pale); } .way.pick .route i { background:#ffffff33; }
+  .way.pick .route b { background:#ffffff1a; color:var(--white); } .way.pick .route b.k { background:var(--sun); color:var(--ink); }
+  #setup .note a { color:var(--gold); font-weight:600; }
+  #ways { padding-bottom:0; }
+  #ways .lead { color:var(--soft); margin-top:var(--s3); }
+  #ways + #why { padding-top:var(--s6); }
+  .way.later { background:var(--white); box-shadow:inset 0 0 0 1px var(--line); }
+  .way.later .route b.k { background:var(--mist); color:var(--g); }
+  .way.later a { color:var(--gold); font-weight:600; }
+
+  /* call Kevin: Yesly's own line, opening soon */
+  .line { background:var(--g2); color:var(--white); }
+  .line .wrap { display:grid; gap:var(--s5); align-items:center; }
+  @media (min-width:980px) { .line .wrap { grid-template-columns:1fr 1fr; } }
+  .line .lead { color:var(--pale); margin:var(--s3) 0 var(--s4); }
+  .line .btn.text { color:var(--white); text-decoration-color:#ffffff59; }
+  .line .btn.text:hover { text-decoration-color:var(--sun); }
+  .dial { border-radius:28px; padding:var(--s4); background:#ffffff0d; border:1px solid #ffffff1f; }
+  .dial small { display:block; font-size:15px; color:var(--pale); }
+  .dial .num { display:block; margin:var(--s2) 0 var(--s3); font:800 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing:-.04em; color:var(--white); }
+  .dial .num span { color:var(--sun); }
+  .dial ol { list-style:none; display:grid; gap:12px; border-top:1px solid #ffffff1f; padding-top:var(--s3); counter-reset:step; }
+  .dial li { display:grid; grid-template-columns:30px 1fr; gap:10px; color:var(--pale); font-size:16px; counter-increment:step; }
+  .dial li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#ffffff1a; color:var(--white); font-size:13px; font-weight:700; }
+
+  /* terms under the packages */
+  .terms { list-style:none; display:grid; gap:var(--s3); margin-top:var(--s5); }
+  @media (min-width:900px) { .terms { grid-template-columns:repeat(4, 1fr); } }
+  .terms li { padding-top:var(--s2); border-top:2px solid var(--sun); }
+  .terms b { display:block; font:700 19px/1.3 var(--display); letter-spacing:-.015em; margin-bottom:6px; }
+  .terms span { color:var(--soft); font-size:15px; }
   .labels .c { color:var(--soft); padding-left:0; }
   .ok { width:22px; height:22px; border-radius:50%; background:var(--g); display:grid; place-items:center; }
   .ok::before { content:""; width:9px; height:5px; border-left:2px solid var(--white); border-bottom:2px solid var(--white); rotate:-45deg; translate:0 -1px; }
@@ -235,7 +280,6 @@
   .col.pro { background:var(--g); color:var(--white); border-radius:20px; margin:-20px 0; padding:20px 0; }
   .pro .c { border-color:#ffffff1f; } .pro .c.h { color:var(--white); } .pro .c.soon { color:var(--sun); }
   .pro .c.n strong { color:var(--sun); } .pro .c.n strong small { color:var(--pale); }
-  .pro .dots i { background:#ffffff26; } .pro .dots i.f { background:var(--sun); }
   .pro .ok { background:var(--sun); } .pro .ok::before { border-color:var(--ink); }
   .note { font-size:15px; color:var(--soft); margin-top:var(--s5); }
   @media (min-width:900px) { .plans { grid-template-columns:1.1fr 1fr 1fr 1fr; } .plans > .labels { pointer-events:none; } }
@@ -325,9 +369,10 @@
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#34B96F"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b2a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>yesly</a>
     <div class="links">
-      <a class="wide" href="#why">Why Yesly</a>
+      <a href="#ways">Ways he sells</a>
       <a href="#how">How it works</a>
-      <a href="#rules">Call rules</a>
+      <a class="wide" href="#setup">Setup</a>
+      <a class="wide" href="#rules">Call rules</a>
       <a href="#packages">Packages</a>
       <a class="wide" href="#faq">Questions</a>
     </div>
@@ -339,13 +384,13 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <h1>Yesly finds your leads, calls them and <span class="hl">closes your deals.</span></h1>
-      <p class="lead">Meet your AI salesperson. It finds businesses that need what you sell, phones them, handles the objections and asks for the sale. Then it emails the offer and your payment link before the next call starts. <strong>No salary, no commission, no off days.</strong></p>
+      <h1>Kevin answers the calls you miss and <span class="hl">closes the sale.</span></h1>
+      <p class="lead">Keep your numbers. When you're busy, on a job or closed, Kevin, your AI salesperson, answers in your business's name and calls back the people who asked. He gives your standard prices and books the job or sends the quote. Custom deals come to you, with a summary of every call straight away. <strong>Free one-week trial for the first businesses.</strong></p>
       <div class="actions">
         <a class="btn main" href="#early">Get early access</a>
-        <a class="btn text" href="#demo">Answer the demo call</a>
+        <a class="btn text" href="#demo">Try the sample call</a>
       </div>
-      <div class="listen"><span>No mic? Hear a full call (49 s)</span><audio controls preload="none" src="audio/demo-call.mp3"></audio></div>
+      <div class="listen"><span>No mic? Hear Kevin on a short sales call (49 s)</span><audio controls preload="none" src="audio/demo-call.mp3"></audio></div>
       <p class="status"><i></i>Coming soon. Launching in South Africa first.</p>
     </div>
     <div class="device" id="demo">
@@ -365,35 +410,59 @@
           <div class="home" aria-hidden="true"></div>
         </div>
       </div>
-      <p class="fine">Kevin is Yesly's own AI salesperson. Speak or tap to reply. Your browser's speech service turns your words into text; Yesly records and keeps nothing.</p>
+      <p class="fine">A short sample of Kevin selling Yesly, so you can hear how he talks and asks for the sale. A sample of Kevin answering a business's calls is on the way. Speak or tap to reply. Your browser's speech service turns your words into text; Yesly records and keeps nothing.</p>
     </div>
   </div>
 </header>
 
 <main>
+<section id="ways">
+  <div class="wrap">
+    <h2>What Kevin does for you</h2>
+    <p class="lead">He answers and he calls back, and every call ends the same way: the sale asked for, and a summary in your inbox. Outreach to new leads is next.</p>
+    <div class="ways fg">
+      <div class="way pick fi">
+        <p class="route" aria-hidden="true"><b>Missed call</b><i></i><b class="k">Kevin</b></p>
+        <h3>He answers the calls you miss</h3>
+        <p>Busy, on a job or closed? The call goes to Kevin. He answers in your business's name, gives your standard prices and books the job or sends the quote.</p>
+      </div>
+      <div class="way fi">
+        <p class="route" aria-hidden="true"><b>They asked</b><i></i><b class="k">Kevin calls</b></p>
+        <h3>He calls back the people who asked</h3>
+        <p>Someone fills in your form, WhatsApps you or leaves a missed call and asks to hear from you. Kevin phones them back quickly and helps them buy.</p>
+      </div>
+      <div class="way later fi">
+        <p class="route" aria-hidden="true"><b>New leads</b><i></i><b class="k">Launching soon</b></p>
+        <h3>Outreach to new leads</h3>
+        <p>Kevin finding and calling new customers for you is launching soon. <a href="#early">Join the waitlist</a> to hear first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="why">
   <div class="wrap">
-    <h2>Sales calls are the job that never gets done.</h2>
-    <p class="lead">The leads are out there. But between running the business, nobody has time to call them all, follow up on time and push for the yes. Yesly does nothing else.</p>
+    <h2>A missed call is a sale someone else can take.</h2>
+    <p class="lead">When you're with a customer, on a job or closed for the night, calls ring out and call-backs wait. The customer can simply phone the next business. Kevin does nothing but these calls.</p>
     <div class="versus fg">
       <div class="side-a fi">
-        <h3>A salesperson</h3>
+        <h3>When nobody has time</h3>
         <ul>
-          <li>A salary, commission, leave and training</li>
-          <li>Good days and bad days, tired by four o'clock</li>
-          <li>Callbacks slip through the cracks</li>
-          <li>Takes your know-how when they leave</li>
-          <li>Notes in a notebook, if at all</li>
+          <li>The call rings out or goes to voicemail</li>
+          <li>People who asked for a call back wait, or never hear back</li>
+          <li>Staff juggle the phone and the customer in front of them</li>
+          <li>"I'll send you a quote" gets forgotten</li>
+          <li>No record of who called or what they wanted</li>
         </ul>
       </div>
       <div class="side-b fi">
-        <h3>Yesly</h3>
+        <h3>When Kevin handles it</h3>
         <ul>
-          <li>One monthly package. No salary, no commission.</li>
-          <li>The same energy on the first call and the hundredth</li>
-          <li>Every callback booked and made on time</li>
-          <li>Learns your business once and keeps it</li>
-          <li>Every call recorded, with the outcome in your CRM</li>
+          <li>Calls answered in your business's name, any hour</li>
+          <li>People who asked are called back quickly, with your standard prices</li>
+          <li>The job booked, or the quote sent, while they're on the line</li>
+          <li>Custom deals and people who want a person passed to you</li>
+          <li>A summary of every call in your inbox straight away</li>
         </ul>
       </div>
     </div>
@@ -402,22 +471,69 @@
 
 <section id="how">
   <div class="wrap">
-    <h2>From your price list to a paid deal</h2>
+    <h2>From a phone call to a booked job</h2>
     <p class="lead">Four steps, and the first one is the only one that needs you.</p>
     <ol class="flow fg">
-      <li class="stop fi"><span class="node">1</span><h3>It learns your business</h3><p>Give it your price list, products, areas and the questions customers always ask.</p><q>You approve the pitch before the first call.</q></li>
-      <li class="stop fi"><span class="node">2</span><h3>It finds your leads</h3><p>It searches business directories, map listings and company websites for businesses that fit your ideal customer, then builds each lead: name, number, decision maker and where it found them.</p><q>A full lead list, ready to call.</q></li>
-      <li class="stop fi"><span class="node">3</span><h3>It calls and closes</h3><p>It introduces itself, finds out what they need, answers questions, handles objections and asks for the sale, like your best salesperson would.</p><q>The yes happens on the call.</q></li>
-      <li class="stop fi"><span class="node">4</span><h3>It confirms by email</h3><p>The offer, the agreed price and your payment link land in their inbox straight after the call.</p><q>The money goes straight to you.</q></li>
+      <li class="stop fi"><span class="node">1</span><h3>Kevin learns your business</h3><p>Your price list, services, hours, areas and the questions customers always ask, loaded once at setup.</p><q>You check what he says before the first call.</q></li>
+      <li class="stop fi"><span class="node">2</span><h3>The calls go to Kevin</h3><p>Missed calls forward to him, and people who ask for a call back go on his list. You keep your numbers.</p><q>We set it up with you.</q></li>
+      <li class="stop fi"><span class="node">3</span><h3>He talks and closes</h3><p>He says he's an AI, finds out what they need, answers questions, recommends the right option and asks for the booking or the sale.</p><q>The yes happens on the call.</q></li>
+      <li class="stop fi"><span class="node">4</span><h3>You get the summary</h3><p>Who called, what they wanted, what was agreed and the next step, straight after the call. Custom deals come to you to finish.</p><q>Nothing slips through.</q></li>
     </ol>
     <div class="report">
-      <div class="txt"><h3>After every call, you get the full story</h3><p>Who picked up, what they said, the outcome, the next step and the recording. It lands in your inbox and your CRM before the next call starts.</p></div>
-      <article class="card" aria-label="Example call report">
-        <header><div><b>Umhlanga Accounting Group</b><small>Today at 10:42, 3 min 12 s</small></div><span class="tag">Said yes</span></header>
-        <dl><dt>Spoke to</dt><dd>The office manager</dd><dt>Your offer</dt><dd>Weekly office clean, R2,400 a month</dd><dt>Next step</dt><dd>Offer and payment link emailed at 10:46</dd><dt>Recording</dt><dd>Saved with the call</dd></dl>
-        <blockquote>"Our cleaner just left, so the timing is perfect. Send it through."</blockquote>
-        <p class="ex">Example report. The business and the call are made up.</p>
+      <div class="txt"><h3>After every call, you know what happened</h3><p>Who called, what they asked, the price they were given, the outcome and the recording. It lands in your inbox the moment the call ends.</p></div>
+      <article class="card" aria-label="Example call summary">
+        <header><div><b>Bright Smile Dental</b><small>Today at 18:42, 2 min 40 s, after hours</small></div><span class="tag">Booked</span></header>
+        <dl><dt>Caller</dt><dd>New patient, Thandi</dd><dt>Wanted</dt><dd>A check-up and clean</dd><dt>Price given</dt><dd>R650, from your price list</dd><dt>Next step</dt><dd>Booked Tuesday 09:00, confirmation emailed at 18:45</dd><dt>Recording</dt><dd>Saved with the call</dd></dl>
+        <blockquote>"I couldn't get through earlier, so this is great. Tuesday works."</blockquote>
+        <p class="ex">Example summary. The business and the call are made up.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>If Kevin answers your calls, set it up your way</h2>
+    <p class="lead">We set this up with you when you start. Your existing numbers stay yours.</p>
+    <div class="ways fg">
+      <div class="way fi">
+        <p class="route" aria-hidden="true"><b>Missed call</b><i></i><b class="k">Kevin</b></p>
+        <h3>Missed calls only</h3>
+        <p>You answer as usual. When you don't pick up, the line is busy or you're closed, the call goes to Kevin.</p>
+      </div>
+      <div class="way pick fi">
+        <p class="route" aria-hidden="true"><b>Every call</b><i></i><b class="k">Kevin</b><i></i><b>Your staff</b></p>
+        <h3>All your calls</h3>
+        <p>Kevin answers every call first. When a caller needs your staff, he puts them through with a one-line summary. If nobody picks up, he takes a message and says when you'll call back.</p>
+      </div>
+      <div class="way fi">
+        <p class="route" aria-hidden="true"><b>New number</b><i></i><b class="k">Kevin</b></p>
+        <h3>Kevin's own number</h3>
+        <p>A new number for your adverts, Google listing or website, answered by Kevin from the first ring.</p>
+      </div>
+    </div>
+    <p class="note">Moving your current number across to Yesly comes later. Not sure which fits? <a href="#early">Ask us</a>.</p>
+  </div>
+</section>
+
+<section id="call" class="line">
+  <div class="wrap">
+    <div>
+      <h2>Call Kevin now</h2>
+      <p class="lead">Kevin will answer Yesly's own phone line. Ask him anything: he'll explain how Yesly works for your business and help you start your free week. The number goes up here as soon as the line opens.</p>
+      <div class="actions">
+        <a class="btn main" href="#early">Ask for a call back</a>
+        <a class="btn text" href="#demo">Try the sample call</a>
+      </div>
+    </div>
+    <div class="dial">
+      <small>Yesly's demo line</small>
+      <strong class="num">Opening <span>soon</span></strong>
+      <ol>
+        <li>Call the number from any phone</li>
+        <li>Kevin answers, says he's an AI and asks how he can help</li>
+        <li>Ask your questions, then start the free week on the call</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -426,64 +542,66 @@
   <div class="wrap">
     <div class="side">
       <h2>Sells hard. Plays fair.</h2>
-      <p class="lead">These rules are built into Yesly's code, so they hold on every single call.</p>
+      <p class="lead">These rules are built into Kevin's code, so they hold on every single call.</p>
     </div>
     <ol class="rules fg">
-      <li class="rule fi"><b aria-hidden="true">1</b><div><h3>It tells people it's an AI, upfront.</h3><p>South Africa's POPI Act expects every sales call to be open about who is calling and why. So Yesly says it's an AI before the pitch, and answers truthfully if asked. <strong>People listen longer when nobody is trying to fool them.</strong></p></div></li>
-      <li class="rule fi"><b aria-hidden="true">2</b><div><h3>It doesn't fold at the first no.</h3><p>Once someone agrees to listen, "too expensive", "not now" and "not interested" each get a real answer: it asks what's behind it, answers the real concern and offers a smaller step, up to twice, without getting pushy. Anyone who asks not to be called comes off your list right there. <strong>Your name stays clean.</strong></p></div></li>
-      <li class="rule fi"><b aria-hidden="true">3</b><div><h3>It calls at decent hours, and never has a bad day.</h3><p>Weekdays 08:00 to 20:00 and Saturdays 09:00 to 13:00, no Sundays or public holidays. Inside those hours it doesn't get tired, doesn't have mood swings and doesn't skip a follow-up.</p></div></li>
-      <li class="rule fi"><b aria-hidden="true">4</b><div><h3>Payment stays safe.</h3><p>It never takes card numbers or bank details over the phone. Your own payment link goes out by email straight after the call.</p></div></li>
-      <li class="rule fi"><b aria-hidden="true">5</b><div><h3>Every call is on record.</h3><p>Each call is recorded and logged with its outcome and next step, and a recording is available to the person called if they ask. <strong>Nothing falls through the cracks.</strong></p></div></li>
+      <li class="rule fi"><b aria-hidden="true">1</b><div><h3>He says he's an AI, straight away.</h3><p>Whether he answers or calls back, he gives your business's name, says he's its AI assistant and says the call is recorded. South Africa's POPI Act expects that openness, and he answers truthfully if asked. <strong>Callers relax when nobody is trying to fool them.</strong></p></div></li>
+      <li class="rule fi"><b aria-hidden="true">2</b><div><h3>He asks for the sale.</h3><p>He recommends one option and asks for the booking. "Too expensive" or "let me think" gets a real answer: he asks what's behind it and answers the real concern, up to twice, without getting pushy. <strong>Anyone who says stop is respected right there, and not called again.</strong></p></div></li>
+      <li class="rule fi"><b aria-hidden="true">3</b><div><h3>Only your prices.</h3><p>He gives the prices and offers you've given him, and nothing else. He never makes up a price or a discount. Anything custom goes to you to agree.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">4</b><div><h3>A person, whenever they want one.</h3><p>During your staff hours he puts the caller through to your team with a short summary. After hours he takes a message and tells them when you'll call back.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">5</b><div><h3>Payment stays safe, and every call is on record.</h3><p>He never takes card numbers or bank details over the phone; payment details go out by email. Each call is recorded and logged with its outcome and next step. <strong>Nothing falls through the cracks.</strong></p></div></li>
     </ol>
   </div>
 </section>
 
 <section id="packages">
   <div class="wrap">
-    <h2>Packages, coming soon</h2>
-    <p class="lead">Three sizes for launch. Pick the one that fits how many calls you need.</p>
+    <h2>Packages</h2>
+    <p class="lead">Three sizes, set by how many minutes of calls Kevin handles for you in a month. Every package answers, calls back and closes, passes calls to your staff and sends a summary after every call.</p>
     <div class="plans fg">
       <div class="col labels" aria-hidden="true">
-        <div class="c h"></div><div class="c n">Calls a day</div><div class="c">Price</div>
-        <div class="c">Finds leads and makes the calls</div><div class="c">Emails the offer and payment link</div>
-        <div class="c">Up to 3 products or offers</div><div class="c">Weekly report on your calls</div>
-        <div class="c">Syncs with your CRM</div><div class="c">Second phone number</div>
+        <div class="c h"></div><div class="c n">Price</div><div class="c">Call minutes a month</div><div class="c">Calls a month</div><div class="c">Calls a day</div>
+        <div class="c">Answers, calls back and closes</div><div class="c">Summary after every call</div>
+        <div class="c">Passes calls to your staff</div>
       </div>
       <div class="col fi">
         <div class="c h">Starter</div>
-        <div class="c n"><strong>10<small>calls a day</small></strong><div class="dots" data-dots="10"></div></div>
-        <div class="c soon" data-l="Price">Coming soon</div>
-        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Up to 3 products or offers"><span class="no" role="img" aria-label="Not included"></span></div>
-        <div class="c" data-l="Weekly report on your calls"><span class="no" role="img" aria-label="Not included"></span></div>
-        <div class="c" data-l="Syncs with your CRM"><span class="no" role="img" aria-label="Not included"></span></div>
-        <div class="c" data-l="Second phone number"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c n" data-l="Price"><strong>R1,999<small>a month</small></strong><span>For a business with one main line</span></div>
+        <div class="c" data-l="Call minutes a month">300 minutes</div>
+        <div class="c" data-l="Calls a month">About 100</div>
+        <div class="c" data-l="Calls a day">About 3</div>
+        <div class="c" data-l="Answers, calls back and closes"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Summary after every call"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Passes calls to your staff"><span class="ok" role="img" aria-label="Included"></span></div>
       </div>
       <div class="col fi">
         <div class="c h">Growth</div>
-        <div class="c n"><strong>30<small>calls a day</small></strong><div class="dots" data-dots="30"></div></div>
-        <div class="c soon" data-l="Price">Coming soon</div>
-        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Up to 3 products or offers"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Weekly report on your calls"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Syncs with your CRM"><span class="no" role="img" aria-label="Not included"></span></div>
-        <div class="c" data-l="Second phone number"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c n" data-l="Price"><strong>R5,999<small>a month</small></strong><span>For a busy line or a small team</span></div>
+        <div class="c" data-l="Call minutes a month">1,000 minutes</div>
+        <div class="c" data-l="Calls a month">About 330</div>
+        <div class="c" data-l="Calls a day">About 11</div>
+        <div class="c" data-l="Answers, calls back and closes"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Summary after every call"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Passes calls to your staff"><span class="ok" role="img" aria-label="Included"></span></div>
       </div>
       <div class="col pro fi">
         <div class="c h">Pro</div>
-        <div class="c n"><strong>50<small>calls a day</small></strong><div class="dots" data-dots="50"></div></div>
-        <div class="c soon" data-l="Price">Coming soon</div>
-        <div class="c" data-l="Finds leads and makes the calls"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Emails the offer and payment link"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Up to 3 products or offers"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Weekly report on your calls"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Syncs with your CRM"><span class="ok" role="img" aria-label="Included"></span></div>
-        <div class="c" data-l="Second phone number"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c n" data-l="Price"><strong>R10,999<small>a month</small></strong><span>For several lines or branches</span></div>
+        <div class="c" data-l="Call minutes a month">2,000 minutes</div>
+        <div class="c" data-l="Calls a month">About 660</div>
+        <div class="c" data-l="Calls a day">About 22</div>
+        <div class="c" data-l="Answers, calls back and closes"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Summary after every call"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c" data-l="Passes calls to your staff"><span class="ok" role="img" aria-label="Included"></span></div>
       </div>
     </div>
-    <p class="note">Final packages and prices are announced at launch. <a href="#early">Join the early-access list</a> for first pick.</p>
+    <ul class="terms">
+      <li><b>Free for one week</b><span>The first businesses try Kevin free for a week. Nothing to pay to start.</span></li>
+      <li><b>Monthly, cancel any time</b><span>No long contract. Stop whenever you like.</span></li>
+      <li><b>R999 setup, once</b><span>Covers setting up your calls and teaching Kevin your business (R1,999 for a big product catalogue). Paid only if you carry on after the free week.</span></li>
+      <li><b>Extra minutes R4.50</b><span>Go over your minutes and Kevin keeps answering; extra minutes are R4.50 each. We send an invoice each month and you pay by EFT.</span></li>
+    </ul>
+    <p class="note">Calls a month and a day are estimates, based on an average call of about 3 minutes over a 30-day month. Kevin opens to a small group of businesses first. <a href="#early">Join the early-access list</a> for your free week.</p>
   </div>
 </section>
 
@@ -491,11 +609,13 @@
   <div class="wrap">
     <h2>Questions owners ask</h2>
     <div class="qs">
-      <details open><summary>Will people know they're talking to an AI?</summary><p>Yes. It says so before the pitch, because South African law expects sales calls to be open about who is calling. People are far more willing to listen when nobody is trying to fool them.</p></details>
-      <details><summary>Where do the leads come from?</summary><p>From public business sources like directories, map listings and company websites. Every lead keeps a record of where its number was found, so Yesly can always answer "where did you get my number?"</p></details>
-      <details><summary>What happens when someone says no?</summary><p>A soft no gets a real answer: Yesly asks what's behind it and offers a smaller step, up to twice. A clear "don't call me" ends the call, and that number comes off your list for good.</p></details>
-      <details><summary>Can it sell what I sell?</summary><p>If you can explain your offer on one page, Yesly can learn it. You approve the pitch before any call goes out.</p></details>
-      <details><summary>When can I start?</summary><p>Yesly is in final testing in South Africa. <a href="#early">Join the early-access list</a> and you will hear first when packages open.</p></details>
+      <details open><summary>Will callers know they're talking to an AI?</summary><p>Yes. Kevin says so in his first sentence and says the call is recorded. South African law expects businesses to be open with the people they speak to, and callers are far more relaxed when nobody is trying to fool them.</p></details>
+      <details><summary>Do I need a new phone number?</summary><p>No. You keep your numbers and forward the calls you choose to Kevin: just the missed ones, or all of them. If you want a separate number for adverts or your Google listing, Kevin can have his own.</p></details>
+      <details><summary>Will Kevin call new leads for me?</summary><p>Not yet. Outreach to new leads is launching soon, only where the law allows and once our legal checks are done. Join the early-access list to hear first. For now, Kevin answers your calls and calls back the people who asked.</p></details>
+      <details><summary>What if a caller wants to speak to a person?</summary><p>During your staff hours Kevin puts them straight through to your team with a short summary. After hours he takes a message and tells them when you'll call back.</p></details>
+      <details><summary>Can Kevin sell what I sell?</summary><p>Service businesses that book appointments or quote standard prices, and businesses that sell plans or contracts, come first. For shops with lots of stock, Kevin takes the order and you confirm it. He learns your price list, services, hours and common questions at setup, and looks up big product lists during the call instead of guessing.</p></details>
+      <details><summary>What does it cost?</summary><p>Starter is R1,999 a month for 300 call minutes (about 100 calls), Growth R5,999 for 1,000 (about 330 calls) and Pro R10,999 for 2,000 (about 660 calls), based on an average call of about 3 minutes. Extra minutes are R4.50 each. Setup is R999 once (R1,999 for a big product catalogue), paid only if you carry on after the free week. It's monthly, cancel any time, and you pay by EFT against an invoice.</p></details>
+      <details><summary>When can I start?</summary><p>Yesly is in final testing in South Africa. <a href="#early">Join the early-access list</a> and you'll hear first when the free weeks open.</p></details>
     </div>
   </div>
 </section>
@@ -504,9 +624,11 @@
   <div class="wrap">
     <div>
       <h2>Be one of the first businesses on Yesly</h2>
-      <p class="lead">Yesly opens to a small group of South African businesses first. Join the list and we'll email you before launch.</p>
+      <p class="lead">Kevin opens to a small group of South African businesses first. Join the list and we'll email you before launch.</p>
       <ul class="perks">
-        <li>First pick of the launch packages</li>
+        <li>A free one-week trial</li>
+        <li>A place in the first group of businesses</li>
+        <li>First to hear when outreach to new leads launches</li>
         <li>One email before launch, nothing else</li>
         <li>No payment and nothing to sign now</li>
       </ul>
@@ -516,11 +638,13 @@
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Business name<input name="business" autocomplete="organization" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-      <label>What do you sell? <small>(optional)</small><input name="sell" placeholder="For example: solar installs, cleaning, insurance"></label>
+      <label>What do you sell? <small>(optional)</small><input name="sell" placeholder="For example: haircuts, plumbing call-outs, gym contracts"></label>
       <label class="tick"><input type="checkbox" name="consent" value="Yes" required><span>Yes, email me about Yesly's launch and early access. I can unsubscribe any time.</span></label>
+      <label>Phone number <small>(optional, only if you want a call back)</small><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 \(\)\-]{8,15}" placeholder="For example: 082 123 4567"></label>
+      <label class="tick"><input type="checkbox" name="callOk" value="Yes, please call me back about Yesly on the number above"><span>Yes, please call me back about Yesly on the number above. <small>Optional. Kevin, Yesly's AI assistant, makes the call; it's recorded and you can say stop at any time.</small></span></label>
       <button type="submit">Join the early-access list</button>
       <p class="msg" role="status" aria-live="polite"></p>
-      <p class="small">We use these details only to tell you about Yesly. See our <a href="privacy.html">privacy notice</a>.</p>
+      <p class="small">We use these details only to tell you about Yesly, and we only phone you if you tick the call-back box. See our <a href="privacy.html">privacy notice</a>.</p>
     </form>
   </div>
 </section>
@@ -530,7 +654,7 @@
   <div class="wrap">
     <h2 id="close-h">Coming <span>soon.</span></h2>
     <div>
-      <p class="lead">Yesly is in final testing in South Africa. Join the early-access list and be one of the first businesses to use it.</p>
+      <p class="lead">Yesly is in final testing in South Africa. Join the early-access list and be one of the first businesses to have Kevin answer your calls and close the sale, free for a week.</p>
       <a class="btn main" href="#early">Get early access</a>
     </div>
   </div>
@@ -544,10 +668,6 @@
 (() => {
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const bar = document.querySelector(".progress");
-
-  document.querySelectorAll("[data-dots]").forEach(d => {
-    for (let i = 0; i < 50; i++) { const dot = document.createElement("i"); if (i < +d.dataset.dots) dot.className = "f"; d.append(dot); }
-  });
 
   // phones: the item nearest the middle of the screen is highlighted; a tap also picks one
   const groups = [...document.querySelectorAll(".fg")];
@@ -580,7 +700,15 @@
     e.preventDefault();
     const msg = form.querySelector(".msg"), cfg = window.YESLY_FORM || {}, btn = form.querySelector("button");
     msg.className = "msg";
-    if (!form.checkValidity()) { msg.classList.add("err"); msg.textContent = "Please add your name, business and email, and tick the box."; form.reportValidity(); return; }
+    const phone = form.elements.phone, callOk = form.elements.callOk;
+    phone.setCustomValidity(callOk.checked && !phone.value.trim() ? "Add your phone number so we can call you back." : "");
+    if (!form.checkValidity()) {
+      msg.classList.add("err");
+      msg.textContent = phone.validationMessage && !phone.validity.valid
+        ? (phone.validity.customError ? phone.validationMessage : "Please type a phone number, for example 082 123 4567.")
+        : "Please add your name, business and email, and tick the email box.";
+      form.reportValidity(); return;
+    }
     if (!cfg.action) { msg.classList.add("err"); msg.textContent = "Sign-ups open in a few days. Please check back soon."; return; }
     const data = new FormData(form), body = new URLSearchParams();
     for (const [k, id] of Object.entries(cfg.fields || {})) { const v = data.get(k); if (id && v) body.append(id, v); }

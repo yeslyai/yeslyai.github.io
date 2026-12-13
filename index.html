@@ -282,7 +282,7 @@
   .pro .c { border-color:#ffffff1f; } .pro .c.h { color:var(--white); } .pro .c.soon { color:var(--sun); }
   .pro .c.n strong { color:var(--sun); } .pro .c.n strong small { color:var(--pale); }
   .pro .ok { background:var(--sun); } .pro .ok::before { border-color:var(--ink); }
-  .col.pro { position:relative; }
+  .plans .col { position:relative; }  .tag.alt { background:var(--pale); color:var(--ink); }
   .tag { position:absolute; top:-14px; left:var(--s3); font:700 13px/1 var(--display); letter-spacing:0; font-style:normal; padding:8px 12px; border-radius:99px; background:var(--sun); color:var(--ink); white-space:nowrap; }
   .note { font-size:15px; color:var(--soft); margin-top:var(--s5); }
   @media (min-width:900px) { .plans { grid-template-columns:1.1fr 1fr 1fr 1fr; } .plans > .labels { pointer-events:none; } .plans .c.n { height:184px; } }
@@ -583,7 +583,7 @@
         <div class="c">Monthly call review</div>
       </div>
       <div class="col fi">
-        <div class="c h">Starter</div>
+        <div class="c h">Starter <em class="tag alt">Our pick for small businesses</em></div>
         <div class="c n" data-l="Price"><strong>R1,999<small>a month</small></strong><span>For a business with one main line</span></div>
         <div class="c" data-l="Call minutes a month">450 minutes</div>
         <div class="c" data-l="Calls a month">About 180</div>
@@ -619,7 +619,7 @@
         <div class="c" data-l="Monthly call review"><span class="no" role="img" aria-label="Not included"></span></div>
       </div>
       <div class="col fi">
-        <div class="c h">Pro</div>
+        <div class="c h">Pro <em class="tag alt">Our pick for larger businesses</em></div>
         <div class="c n" data-l="Price"><strong>R10,999<small>a month</small></strong><span>For bigger companies with several lines or branches</span></div>
         <div class="c" data-l="Call minutes a month">2,250 minutes</div>
         <div class="c" data-l="Calls a month">About 900</div>

@@ -269,7 +269,8 @@
 
   /* terms under the packages */
   .terms { list-style:none; display:grid; gap:var(--s3); margin-top:var(--s5); }
-  @media (min-width:900px) { .terms { grid-template-columns:repeat(4, 1fr); } }
+  @media (min-width:900px) { .terms { grid-template-columns:repeat(3, 1fr); } }
+  @media (min-width:1180px) { .terms { grid-template-columns:repeat(5, 1fr); } }
   .terms li { padding-top:var(--s2); border-top:2px solid var(--sun); }
   .terms b { display:block; font:700 19px/1.3 var(--display); letter-spacing:-.015em; margin-bottom:6px; }
   .terms span { color:var(--soft); font-size:15px; }
@@ -336,11 +337,10 @@
   .card .ex { margin-top:12px; font-size:13px; color:var(--soft); }
 
   /* early access */
-  #early .wrap, #waitlist .wrap { display:grid; gap:var(--s5); }
-  @media (min-width:980px) { #early .wrap, #waitlist .wrap { grid-template-columns:1fr 1fr; align-items:start; } }
-  #early h2, #waitlist h2 { max-width:11em; }
-  #early .lead, #waitlist .lead { color:var(--soft); margin-top:var(--s3); }
-  #waitlist { padding-top:0; }
+  #early .wrap { display:grid; gap:var(--s5); }
+  @media (min-width:980px) { #early .wrap { grid-template-columns:1fr 1fr; align-items:start; } }
+  #early h2 { max-width:11em; }
+  #early .lead { color:var(--soft); margin-top:var(--s3); }
   #early .reach { color:var(--soft); margin-top:var(--s4); }
   #early .reach a { color:var(--gold); font-weight:600; white-space:nowrap; }
   .perks { list-style:none; display:grid; gap:14px; margin-top:var(--s4); }
@@ -349,8 +349,13 @@
   .join { display:grid; gap:18px; padding:var(--s4); border:1px solid var(--line); border-radius:24px; background:var(--white); box-shadow:0 40px 80px -50px #0b3d2766; }
   .join label { display:grid; gap:6px; font-size:15px; font-weight:600; }
   .join label small { font-weight:400; color:var(--soft); }
-  .join input:not([type=checkbox]) { font:inherit; font-weight:400; min-height:50px; padding:0 14px; border:1px solid #c6d9cd; border-radius:12px; background:var(--white); color:var(--ink); }
-  .join input:not([type=checkbox]):focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 4px #34b96f40; }
+  .join fieldset { border:0; padding:0; margin:0; display:grid; gap:8px; }
+  .join legend { font-size:15px; font-weight:600; margin-bottom:6px; padding:0; }
+  .join .pick { grid-template-columns:22px 1fr; gap:10px; align-items:center; font-weight:400; min-height:44px; padding:6px 14px; border:1px solid #c6d9cd; border-radius:12px; background:var(--white); cursor:pointer; }
+  .join .pick:has(input:checked) { border-color:var(--gold); box-shadow:0 0 0 3px #34b96f30; }
+  .join .pick input { width:20px; height:20px; margin:0; accent-color:var(--gold); }
+  .join input:not([type=checkbox]):not([type=radio]) { font:inherit; font-weight:400; min-height:50px; padding:0 14px; border:1px solid #c6d9cd; border-radius:12px; background:var(--white); color:var(--ink); }
+  .join input:not([type=checkbox]):not([type=radio]):focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 4px #34b96f40; }
   .join .tick { grid-template-columns:22px 1fr; gap:10px; font-weight:400; font-size:14px; color:var(--soft); }
   .join .tick input { width:20px; height:20px; margin-top:2px; accent-color:var(--gold); }
   .join button { min-height:56px; border:0; border-radius:14px; background:var(--sun); color:var(--ink); font-weight:700; font-size:17px; transition:background .2s; }
@@ -435,7 +440,7 @@
       <div class="way later fi">
         <p class="route" aria-hidden="true"><b>New leads</b><i></i><b class="k">Launching soon</b></p>
         <h3>Outreach to new leads</h3>
-        <p>Kevin finding and calling new customers for you is launching soon. <a href="#waitlist">Join the waitlist</a> to hear first.</p>
+        <p>Kevin finding and calling new customers for you is launching soon. <a href="#early" data-want="outreach">Join the waitlist</a> to hear first.</p>
       </div>
     </div>
   </div>
@@ -558,11 +563,10 @@
 <section id="packages">
   <div class="wrap">
     <h2>Packages</h2>
-    <p class="lead">Three sizes, set by how many minutes of calls Kevin handles for you in a month. Every package answers in your business's name, books, passes calls to your staff and sends a summary after every call. Growth adds full sales mode and call-backs. Pro runs on Smartest Kevin, a stronger AI model for harder sales chats and big product lists.</p>
+    <p class="lead">Three sizes, set by how many minutes of calls Kevin handles for you in a month. Every package answers in your business's name, books, passes calls to your staff and sends a summary after every call. Growth adds full sales mode and call-backs. Pro adds big product list lookups, priority setup and a monthly call review.</p>
     <div class="plans fg">
       <div class="col labels" aria-hidden="true">
         <div class="c h"></div><div class="c n">Price</div><div class="c">Call minutes a month</div><div class="c">Calls a month</div><div class="c">Calls a day</div>
-        <div class="c">Kevin's AI brain</div>
         <div class="c">Answers in your business's name</div>
         <div class="c">Answers from your prices and FAQs</div>
         <div class="c">Books and takes messages</div>
@@ -578,10 +582,9 @@
       <div class="col fi">
         <div class="c h">Starter</div>
         <div class="c n" data-l="Price"><strong>R1,999<small>a month</small></strong><span>For a business with one main line</span></div>
-        <div class="c" data-l="Call minutes a month">300 minutes</div>
-        <div class="c" data-l="Calls a month">About 100</div>
-        <div class="c" data-l="Calls a day">About 3</div>
-        <div class="c" data-l="Kevin's AI brain">Standard Kevin</div>
+        <div class="c" data-l="Call minutes a month">450 minutes</div>
+        <div class="c" data-l="Calls a month">About 180</div>
+        <div class="c" data-l="Calls a day">About 6</div>
         <div class="c" data-l="Answers in your business's name"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Answers from your prices and FAQs"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Books and takes messages"><span class="ok" role="img" aria-label="Included"></span></div>
@@ -597,10 +600,9 @@
       <div class="col fi">
         <div class="c h">Growth</div>
         <div class="c n" data-l="Price"><strong>R5,999<small>a month</small></strong><span>For a busy line or a small team</span></div>
-        <div class="c" data-l="Call minutes a month">1,000 minutes</div>
-        <div class="c" data-l="Calls a month">About 330</div>
-        <div class="c" data-l="Calls a day">About 11</div>
-        <div class="c" data-l="Kevin's AI brain">Standard Kevin</div>
+        <div class="c" data-l="Call minutes a month">1,500 minutes</div>
+        <div class="c" data-l="Calls a month">About 600</div>
+        <div class="c" data-l="Calls a day">About 20</div>
         <div class="c" data-l="Answers in your business's name"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Answers from your prices and FAQs"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Books and takes messages"><span class="ok" role="img" aria-label="Included"></span></div>
@@ -616,10 +618,9 @@
       <div class="col pro fi">
         <div class="c h">Pro</div>
         <div class="c n" data-l="Price"><strong>R10,999<small>a month</small></strong><span>For several lines or branches</span></div>
-        <div class="c" data-l="Call minutes a month">2,000 minutes</div>
-        <div class="c" data-l="Calls a month">About 660</div>
-        <div class="c" data-l="Calls a day">About 22</div>
-        <div class="c" data-l="Kevin's AI brain"><b>Smartest Kevin</b></div>
+        <div class="c" data-l="Call minutes a month">2,250 minutes</div>
+        <div class="c" data-l="Calls a month">About 900</div>
+        <div class="c" data-l="Calls a day">About 30</div>
         <div class="c" data-l="Answers in your business's name"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Answers from your prices and FAQs"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Books and takes messages"><span class="ok" role="img" aria-label="Included"></span></div>
@@ -635,11 +636,12 @@
     </div>
     <ul class="terms">
       <li><b>Free for one week</b><span>The first businesses try Kevin free for a week. Nothing to pay to start.</span></li>
-      <li><b>Monthly, cancel any time</b><span>Paid by monthly debit order. No long contract: stop whenever you like.</span></li>
-      <li><b>R999 setup, once</b><span>Covers setting up your calls and teaching Kevin your business (R1,999 for a big product catalogue). Paid only if you carry on after the free week.</span></li>
-      <li><b>Extra minutes: R4.50 per minute</b><span>Each extra minute after your package's minutes. For example, 100 extra minutes = R450. Kevin keeps answering, and extra minutes are added to your next monthly debit order.</span></li>
+      <li><b>Monthly, cancel any time</b><span>Paid monthly by EFT, in advance: we invoice on the 1st and it's due by the 7th. Your first invoice covers only the days from your setup day to the end of that month; from the next 1st it's the normal monthly invoice. No long contract. To cancel, email us before the 25th: the month you've already paid for runs to its end, and you won't get next month's invoice. Extra minutes from your last month come on one final invoice.</span></li>
+      <li><b>If an invoice isn't paid</b><span>Kevin is paused from the 8th and callers hear a short "please call back later" message. If it's still unpaid at the end of the 14th, your account is cancelled and Kevin is removed. You still pay for the days Kevin worked that month and any extra minutes, but no late fees and no interest. We'll email you how to switch your call forwarding off.</span></li>
+      <li><b>R999 setup, once</b><span>Covers setting up your calls and teaching Kevin your business (R1,999 for a big product catalogue). Paid only if you carry on after the free week. If a cancelled account comes back later, setup is charged again.</span></li>
+      <li><b>Extra minutes: R4.50 per minute</b><span>Each extra minute after your package's minutes. For example, 100 extra minutes = R450. Kevin keeps answering, and extra minutes are added to your next monthly invoice.</span></li>
     </ul>
-    <p class="note">Calls a month and a day are estimates, based on an average call of about 3 minutes over a 30-day month. Kevin opens to a small group of businesses first. <a href="#early">Join the early-access list</a> for your free week.</p>
+    <p class="note">Calls a month and a day are estimates, based on an average call of about 2.5 minutes over a 30-day month. Longer calls use more minutes, so you'd get fewer calls. Kevin opens to a small group of businesses first. <a href="#early">Join the early-access list</a> for your free week.</p>
   </div>
 </section>
 
@@ -649,10 +651,10 @@
     <div class="qs">
       <details open><summary>Will callers know they're talking to an AI?</summary><p>Yes. Kevin says so in his first sentence and says the call is recorded. South African law expects businesses to be open with the people they speak to, and callers are far more relaxed when nobody is trying to fool them.</p></details>
       <details><summary>Do I need a new phone number?</summary><p>No. You keep your numbers and forward the calls you choose to Kevin: just the missed ones, or all of them. If you want a separate number for adverts or your Google listing, Kevin can have his own.</p></details>
-      <details><summary>Will Kevin call new leads for me?</summary><p>Not yet. Outreach to new leads is launching soon, only where the law allows and once our legal checks are done. Join the early-access list to hear first. For now, Kevin answers your calls and calls back the people who asked.</p></details>
+      <details><summary>Will Kevin call new leads for me?</summary><p>Not yet. Outreach to new leads is launching soon, only where the law allows and once our legal checks are done. Pick outreach on the early-access form to hear first. For now, Kevin answers your calls and calls back the people who asked.</p></details>
       <details><summary>What if a caller wants to speak to a person?</summary><p>During your staff hours Kevin puts them straight through to your team with a short summary. After hours he takes a message and tells them when you'll call back.</p></details>
       <details><summary>Can Kevin sell what I sell?</summary><p>Service businesses that book appointments or quote standard prices, and businesses that sell plans or contracts, come first. For shops with lots of stock, Kevin takes the order and you confirm it. He learns your price list, services, hours and common questions at setup, and looks up big product lists during the call instead of guessing.</p></details>
-      <details><summary>What does it cost?</summary><p>Starter is R1,999 a month for 300 call minutes (about 100 calls), Growth R5,999 for 1,000 (about 330 calls) and Pro R10,999 for 2,000 (about 660 calls), based on an average call of about 3 minutes. Pro runs on Smartest Kevin, our stronger AI model. Extra minutes are R4.50 per minute after your package's minutes (100 extra minutes = R450). Setup is R999 once (R1,999 for a big product catalogue), paid only if you carry on after the free week. It's monthly, cancel any time, and paid by monthly debit order.</p></details>
+      <details><summary>What does it cost?</summary><p>Starter is R1,999 a month for 450 call minutes (about 180 calls, 6 a day), Growth R5,999 for 1,500 (about 600 calls, 20 a day) and Pro R10,999 for 2,250 (about 900 calls, 30 a day), based on an average call of about 2.5 minutes. Extra minutes are R4.50 per minute after your package's minutes (100 extra minutes = R450). Setup is R999 once (R1,999 for a big product catalogue), paid only if you carry on after the free week. It's monthly by EFT, paid in advance (invoiced on the 1st, due by the 7th; your first month is charged only from your setup day), and you can cancel any time.</p></details>
       <details><summary>When can I start?</summary><p>Yesly is in final testing in South Africa. <a href="#early">Join the early-access list</a> and you'll hear first when the free weeks open.</p></details>
     </div>
   </div>
@@ -662,47 +664,36 @@
   <div class="wrap">
     <div>
       <h2>Be one of the first businesses on Yesly</h2>
-      <p class="lead">Kevin opens to a small group of South African businesses first. Join the list and we'll email you before launch.</p>
+      <p class="lead">Kevin opens to a small group of South African businesses first. Join the list and we'll email you before launch. Want outreach too? Pick it on the form and we'll email you when it opens.</p>
       <ul class="perks">
         <li>A free one-week trial</li>
         <li>A place in the first group of businesses</li>
-        <li>One email before launch, nothing else</li>
+        <li>Only emails about what you picked</li>
         <li>No payment and nothing to sign now</li>
       </ul>
       <p class="reach">Questions? Email <a href="mailto:info@yesly.co.za">info@yesly.co.za</a> or call <a href="tel:+27640484973">064 048 4973</a>.</p>
     </div>
-    <form class="join" data-cfg="YESLY_FORM" data-done="Thanks, you're on the list. We'll email you before launch." novalidate>
+    <form class="join" data-cfg="YESLY_FORM" data-done="Thanks, you're on the list. We'll email you about what you picked." novalidate>
+      <fieldset>
+        <legend>What do you want Kevin for?</legend>
+        <label class="pick"><input type="radio" name="want" value="answering" required><span>Answering and closing my calls</span></label>
+        <label class="pick"><input type="radio" name="want" value="outreach"><span>Outreach and cold calling <small>(launching soon)</small></span></label>
+        <label class="pick"><input type="radio" name="want" value="both"><span>Both</span></label>
+      </fieldset>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Business name<input name="business" autocomplete="organization" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
       <label>What do you sell? <small>(optional)</small><input name="sell" placeholder="For example: haircuts, plumbing call-outs, gym contracts"></label>
-      <label class="tick"><input type="checkbox" name="consent" value="Yes" required><span>Yes, email me about Yesly's launch and early access. I can unsubscribe any time.</span></label>
+      <label class="tick"><input type="checkbox" name="consent" value="Yes" required><span>Yes, email me about what I picked: early access and launch news, and when outreach launches if I picked it. I can unsubscribe any time.</span></label>
       <label>Phone number <small>(optional, only if you want a call back)</small><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9][0-9 \(\)\-]{8,15}" placeholder="For example: 082 123 4567"></label>
       <label class="tick"><input type="checkbox" name="callOk" value="Yes, please call me back about Yesly on the number above"><span>Yes, please call me back about Yesly on the number above. <small>Optional. Kevin, Yesly's AI assistant, makes the call; it's recorded and you can say stop at any time.</small></span></label>
-      <button type="submit">Join the early-access list</button>
+      <button type="submit">Join the list</button>
       <p class="msg" role="status" aria-live="polite"></p>
       <p class="small">We use these details only to tell you about Yesly, and we only phone you if you tick the call-back box. See our <a href="privacy.html">privacy notice</a>.</p>
     </form>
   </div>
 </section>
 
-<section id="waitlist">
-  <div class="wrap">
-    <div>
-      <h2>Outreach waitlist</h2>
-      <p class="lead">Kevin finding and phoning new leads for you, and closing the sale, is launching soon: only where the law allows and once our legal checks are done. Join the waitlist and we'll email you when it opens.</p>
-    </div>
-    <form class="join" data-cfg="YESLY_WAITLIST" data-done="Thanks, you're on the outreach waitlist. We'll email you when it launches." novalidate>
-      <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Business name<input name="business" autocomplete="organization" required></label>
-      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-      <label class="tick"><input type="checkbox" name="consent" value="Yes" required><span>Yes, email me when outreach launches. I can unsubscribe any time.</span></label>
-      <button type="submit">Join the waitlist</button>
-      <p class="msg" role="status" aria-live="polite"></p>
-      <p class="small">We use these details only to tell you when outreach launches. See our <a href="privacy.html">privacy notice</a>.</p>
-    </form>
-  </div>
-</section>
 </main>
 
 <section class="close" aria-labelledby="close-h">
@@ -749,7 +740,11 @@
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   addEventListener("resize", onScroll);
-  // early-access form (Form A) and outreach waitlist (Form B): each posts to its own Google Form from form-config.js
+  // links like "Join the waitlist" pick outreach on the one sign-up form
+  document.querySelectorAll("a[data-want]").forEach(a => a.addEventListener("click", () => {
+    const r = document.querySelector('#early input[name=want][value="' + a.dataset.want + '"]'); if (r) r.checked = true;
+  }));
+  // the one sign-up form (answering, outreach or both) posts to the one Google Form set in form-config.js
   document.querySelectorAll("form.join").forEach(form => form.addEventListener("submit", async e => {
     e.preventDefault();
     const msg = form.querySelector(".msg"), cfg = window[form.dataset.cfg] || {}, btn = form.querySelector("button");
@@ -758,14 +753,20 @@
     if (phone && callOk) phone.setCustomValidity(callOk.checked && !phone.value.trim() ? "Add your phone number so we can call you back." : "");
     if (!form.checkValidity()) {
       msg.classList.add("err");
-      msg.textContent = phone && phone.validationMessage && !phone.validity.valid
+      const want = form.querySelector("input[name=want]");
+      msg.textContent = want && !want.validity.valid ? "Please pick what you want Kevin for."
+        : phone && phone.validationMessage && !phone.validity.valid
         ? (phone.validity.customError ? phone.validationMessage : "Please type a phone number, for example 082 123 4567.")
         : "Please add your name, business and email, and tick the email box.";
       form.reportValidity(); return;
     }
-    if (!cfg.action) { msg.classList.add("err"); msg.textContent = form.dataset.cfg === "YESLY_WAITLIST" ? "The waitlist opens in a few days. Please check back soon." : "Sign-ups open in a few days. Please check back soon."; return; }
-    const data = new FormData(form), body = new URLSearchParams();
-    for (const [k, id] of Object.entries(cfg.fields || {})) { const v = data.get(k); if (id && v) body.append(id, v); }
+    if (!cfg.action) { msg.classList.add("err"); msg.textContent = "Sign-ups open in a few days. Please check back soon."; return; }
+    const data = new FormData(form), body = new URLSearchParams(), pick = data.get("want");
+    for (const [k, id] of Object.entries(cfg.fields || {})) {
+      const v = k === "want" ? (cfg.want || {})[pick] : data.get(k);
+      if (id && v) body.append(id, v);
+    }
+    if (cfg.pages && cfg.pages[pick]) body.append("pageHistory", cfg.pages[pick]);
     btn.disabled = true;
     try { await fetch(cfg.action, { method:"POST", mode:"no-cors", body }); form.reset(); msg.textContent = form.dataset.done; }
     catch { msg.classList.add("err"); msg.textContent = "That didn't go through. Check your connection and try again."; }

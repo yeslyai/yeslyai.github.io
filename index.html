@@ -282,13 +282,15 @@
   .pro .c { border-color:#ffffff1f; } .pro .c.h { color:var(--white); } .pro .c.soon { color:var(--sun); }
   .pro .c.n strong { color:var(--sun); } .pro .c.n strong small { color:var(--pale); }
   .pro .ok { background:var(--sun); } .pro .ok::before { border-color:var(--ink); }
+  .col.pro { position:relative; }
+  .tag { position:absolute; top:-14px; left:var(--s3); font:700 13px/1 var(--display); letter-spacing:0; font-style:normal; padding:8px 12px; border-radius:99px; background:var(--sun); color:var(--ink); white-space:nowrap; }
   .note { font-size:15px; color:var(--soft); margin-top:var(--s5); }
-  @media (min-width:900px) { .plans { grid-template-columns:1.1fr 1fr 1fr 1fr; } .plans > .labels { pointer-events:none; } }
+  @media (min-width:900px) { .plans { grid-template-columns:1.1fr 1fr 1fr 1fr; } .plans > .labels { pointer-events:none; } .plans .c.n { height:184px; } }
   @media (max-width:899px) {
     .plans { gap:var(--s3); }
     .labels { display:none; }
     .col { border:1px solid var(--line); border-radius:20px; padding:var(--s1) 0; }
-    .col.pro { margin:0; padding:var(--s1) 0; border-color:var(--g); }
+    .col.pro { margin:0; padding:var(--s1) 0; border-color:var(--g); order:-1; }
     .c[data-l] { justify-content:space-between; gap:var(--s2); }
     .c[data-l]::before { content:attr(data-l); color:var(--soft); font-weight:400; }
     .pro .c[data-l]::before { color:var(--pale); }
@@ -396,6 +398,7 @@
         <a class="btn main" href="#early">Get early access</a>
         <a class="btn text" href="#demo">Try the sample call</a>
       </div>
+      <div class="listen"><span>Hear Kevin answer a call (example, 52 s)</span><audio controls preload="none" src="audio/answer-call.mp3"></audio></div>
       <div class="listen"><span>No mic? Hear Kevin on a short sales call (49 s)</span><audio controls preload="none" src="audio/demo-call.mp3"></audio></div>
       <p class="status"><i></i>Coming soon. Launching in South Africa first.</p>
     </div>
@@ -416,7 +419,7 @@
           <div class="home" aria-hidden="true"></div>
         </div>
       </div>
-      <p class="fine">A short sample of Kevin selling Yesly, so you can hear how he talks and asks for the sale. A sample of Kevin answering a business's calls is on the way. Speak or tap to reply. Your browser's speech service turns your words into text; Yesly records and keeps nothing.</p>
+      <p class="fine">A short sample of Kevin selling Yesly, so you can hear how he talks and asks for the sale. To hear Kevin answer a business's calls, play the example above: a made-up dental practice, Bright Smile Dental. Speak or tap to reply. Your browser's speech service turns your words into text; Yesly records and keeps nothing.</p>
     </div>
   </div>
 </header>
@@ -563,7 +566,7 @@
 <section id="packages">
   <div class="wrap">
     <h2>Packages</h2>
-    <p class="lead">Three sizes, set by how many minutes of calls Kevin handles for you in a month. Every package answers in your business's name, books, passes calls to your staff and sends a summary after every call. Growth adds full sales mode and call-backs. Pro adds big product list lookups, priority setup and a monthly call review.</p>
+    <p class="lead">Three sizes, set by how many minutes of calls Kevin handles for you in a month. Every package answers in your business's name, books, passes calls to your staff and sends a summary after every call. Growth adds full sales mode and call-backs, and suits most businesses. Pro is for bigger companies: it adds big product list lookups, priority setup and a monthly call review.</p>
     <div class="plans fg">
       <div class="col labels" aria-hidden="true">
         <div class="c h"></div><div class="c n">Price</div><div class="c">Call minutes a month</div><div class="c">Calls a month</div><div class="c">Calls a day</div>
@@ -597,9 +600,9 @@
         <div class="c" data-l="Priority setup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Monthly call review"><span class="no" role="img" aria-label="Not included"></span></div>
       </div>
-      <div class="col fi">
-        <div class="c h">Growth</div>
-        <div class="c n" data-l="Price"><strong>R5,999<small>a month</small></strong><span>For a busy line or a small team</span></div>
+      <div class="col pro fi">
+        <div class="c h">Growth <em class="tag">Our pick for most businesses</em></div>
+        <div class="c n" data-l="Price"><strong>R5,999<small>a month</small></strong><span>Best for most businesses: about 20 calls a day</span></div>
         <div class="c" data-l="Call minutes a month">1,500 minutes</div>
         <div class="c" data-l="Calls a month">About 600</div>
         <div class="c" data-l="Calls a day">About 20</div>
@@ -615,9 +618,9 @@
         <div class="c" data-l="Priority setup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Monthly call review"><span class="no" role="img" aria-label="Not included"></span></div>
       </div>
-      <div class="col pro fi">
+      <div class="col fi">
         <div class="c h">Pro</div>
-        <div class="c n" data-l="Price"><strong>R10,999<small>a month</small></strong><span>For several lines or branches</span></div>
+        <div class="c n" data-l="Price"><strong>R10,999<small>a month</small></strong><span>For bigger companies with several lines or branches</span></div>
         <div class="c" data-l="Call minutes a month">2,250 minutes</div>
         <div class="c" data-l="Calls a month">About 900</div>
         <div class="c" data-l="Calls a day">About 30</div>
@@ -671,7 +674,7 @@
         <li>Only emails about what you picked</li>
         <li>No payment and nothing to sign now</li>
       </ul>
-      <p class="reach">Questions? Email <a href="mailto:info@yesly.co.za">info@yesly.co.za</a> or call <a href="tel:+27640484973">064 048 4973</a>.</p>
+      <p class="reach">Questions? Email <a href="mailto:info@yesly.co.za">info@yesly.co.za</a> or call <a href="tel:+27640484973">064 048 4973</a>. You can also find us on <a href="https://www.instagram.com/yesly.ai/" rel="noopener" target="_blank">Instagram</a> and <a href="https://www.facebook.com/profile.php?id=61559697985363" rel="noopener" target="_blank">Facebook</a>.</p>
     </div>
     <form class="join" data-cfg="YESLY_FORM" data-done="Thanks, you're on the list. We'll email you about what you picked." novalidate>
       <fieldset>
@@ -704,7 +707,7 @@
       <a class="btn main" href="#early">Get early access</a>
     </div>
   </div>
-  <footer><div class="wrap"><span><b>yesly</b> 2026, built in South Africa</span><span><a href="mailto:info@yesly.co.za">info@yesly.co.za</a></span><span><a href="tel:+27640484973">064 048 4973</a></span><span><a href="privacy.html">Privacy notice</a></span><span>Social media pages coming soon</span></div></footer>
+  <footer><div class="wrap"><span><b>yesly</b> 2026, built in South Africa</span><span><a href="mailto:info@yesly.co.za">info@yesly.co.za</a></span><span><a href="tel:+27640484973">064 048 4973</a></span><span><a href="privacy.html">Privacy notice</a></span><span><a href="https://www.instagram.com/yesly.ai/" rel="noopener" target="_blank">Instagram</a></span><span><a href="https://www.facebook.com/profile.php?id=61559697985363" rel="noopener" target="_blank">Facebook</a></span></div></footer>
 </section>
 
 <script src="demo-lines.js"></script>

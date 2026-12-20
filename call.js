@@ -1,6 +1,7 @@
-// Yesly demo call: Kevin, Yesly's own AI, phones you and sells you Yesly. Speak (your browser turns speech
-// into text) or tap a reply. Kevin's voice is pre-recorded in the locked voice (audio/<line>.mp3, listed in
-// audio/index.json); until every line is recorded the captions run without sound. Nothing is dialled or saved.
+// Yesly demo call, ANSWERING version: you phone a made-up dental practice and Kevin, its AI assistant, answers,
+// recommends, handles a pushback and books you in. Speak (your browser turns speech into text) or tap a reply.
+// Kevin's voice is pre-recorded in the locked voice (audio/<line>.mp3, listed in audio/index.json); until every
+// line is recorded the captions run without sound. Nothing is dialled or saved. DRAFT.
 (() => {
   const L = window.YESLY_LINES || {};
   const root = document.querySelector("[data-call]");
@@ -22,35 +23,30 @@
   }).catch(() => {});
 
   // What each of Kevin's lines leads to: the next stage, or the end of the call.
-  const NEXT = {greet: "greet", intro: "intro", pitch: "pitch", pain: "close", price: "close", push: "objection",
-                pushPrice: "close2", pushTime: "callback"};
-  const END = {yes: "won", byeNo: "lost", noPermission: "lost", callbackBye: "callback", stop: "dnc"};
+  const NEXT = {greet: "greet", need: "need", recommend: "close", price: "close", pushPrice: "close2", pushThink: "close2"};
+  const END = {booked: "won", transfer: "transfer", byeNo: "lost", stop: "lost"};
+  const ASIDE = {stop: "stop", human: "transfer", ai: "ai", recorded: "recorded"};
   // Each stage: tap-to-reply chips, and which line answers each kind of reply ("_" = anything else).
   const FLOW = {
-    greet: {chips: ["Yes, speaking", "Who's this?"], on: {stop: "stop", _: "intro"}},
-    intro: {chips: ["Sure, go ahead", "Are you a robot?", "No thanks"],
-            on: {yes: "pitch", no: "noPermission", stop: "stop", ai: "ai", source: "source", recorded: "recorded",
-                 busy: "pushTime", price: "price", _: "pardon"}},
-    pitch: {chips: ["I do them myself", "Nobody, really", "Is this recorded?"],
-            on: {stop: "stop", ai: "ai", source: "source", recorded: "recorded", busy: "pushTime", no: "push",
-                 price: "price", _: "pain"}},
-    close: {chips: ["Yes, I'm in", "How much is it?", "Not interested"],
-            on: {yes: "yes", price: "price", no: "push", busy: "pushTime", stop: "stop", ai: "ai", source: "source",
-                 recorded: "recorded", _: "pardon"}},
-    objection: {chips: ["The price", "Bad timing", "We're fine as we are"],
-                on: {price: "pushPrice", yes: "pushPrice", busy: "pushTime", stop: "stop", _: "byeNo"}},
-    close2: {chips: ["Okay, tell me more", "No, thanks"], on: {yes: "yes", price: "price", stop: "stop", _: "byeNo"}},
-    callback: {chips: ["Next Tuesday morning", "After the holidays"], on: {stop: "stop", _: "callbackBye"}}
+    greet: {chips: ["I'd like a check-up", "How much is a clean?", "Can I speak to someone?"],
+            on: {...ASIDE, price: "price", yes: "need", book: "need", think: "need", no: "byeNo", _: "pardon"}},
+    need: {chips: ["First time", "I've been before"], on: {...ASIDE, price: "price", no: "recommend", _: "recommend"}},
+    close: {chips: ["Tuesday at nine", "That's a bit pricey", "Let me think about it"],
+            on: {...ASIDE, price: "pushPrice", think: "pushThink", no: "pushThink", yes: "booked", book: "booked", day: "booked", _: "pardon"}},
+    close2: {chips: ["Okay, book it", "No, thanks"],
+             on: {...ASIDE, yes: "booked", book: "booked", day: "booked", price: "byeNo", think: "byeNo", no: "byeNo", _: "pardon"}}
   };
   const KINDS = [
-    ["stop", /don'?t (ever )?(call|phone|ring)|do not call|remove me|take me off|stop calling|leave me alone/i],
-    ["ai", /robot|real person|human|are you (an? )?(ai|bot|machine)|is this (an? )?(ai|bot|robot)/i],
-    ["source", /where.{0,25}(get|got|find|found).{0,20}(number|details)|how.{0,15}(get|got).{0,15}number|who gave you/i],
+    ["stop", /don'?t (ever )?(call|phone|ring)|do not call|remove me|stop calling|leave me alone|\b(good)?bye\b/i],
+    ["human", /speak to (someone|somebody|a person|a human|reception|the (front desk|dentist|doctor))|real person|receptionist|put me through|talk to (someone|a person)/i],
+    ["ai", /robot|human|are you (an? )?(ai|bot|machine)|is this (an? )?(ai|bot|robot)/i],
     ["recorded", /record/i],
-    ["price", /price|cost|how much|expensive|cheap|afford|budget|fee/i],
-    ["busy", /busy|later|driving|meeting|not now|another time|call (me )?back|timing/i],
-    ["no", /^\s*(no|nope|nah)\b|not interested|no thanks|not really|we'?re (fine|good|ok)|happy (with|as)|don'?t need/i],
-    ["yes", /\b(yes|yeah|yep|ja|yah|sure|ok|okay|go ahead|go for it|please|definitely|absolutely|sounds good|why not|of course|alright|i'?m in|tell me more|let'?s do it|interested)\b/i]
+    ["price", /price|pricey|cost|how much|expensive|cheap|afford|budget|fee/i],
+    ["think", /think|not sure|maybe|later|another time|let me check|i'?ll call back/i],
+    ["no", /^\s*(no|nope|nah)\b|not interested|no thanks|first time|never been|new patient/i],
+    ["day", /monday|tuesday|wednesday|thursday|friday|saturday|nine|two/i],
+    ["book", /book|appointment|check-?up|clean|teeth|see the dentist/i],
+    ["yes", /\b(yes|yeah|yep|ja|yah|sure|ok|okay|go ahead|please|definitely|absolutely|sounds good|why not|of course|alright|i'?ve been|before)\b/i]
   ];
   const kindOf = text => (KINDS.find(([, re]) => re.test(text)) || ["other"])[0];
 
@@ -211,10 +207,9 @@
   }
 
   const RESULT = {
-    won: "That's the yes. On a real call, the offer and payment link go out by email.",
-    lost: "Call ended politely, with no hard feelings.",
-    callback: "On a real call, Yesly books the callback for the time they chose.",
-    dnc: "On a real call, that number comes off the list for good."
+    won: "That's the booking. On a real call, the confirmation goes out by email and the owner gets a summary.",
+    transfer: "On a real call, Kevin puts you through to the staff with a one-line summary.",
+    lost: "Call ended politely. On a real call, the owner still gets a summary."
   };
   function finish(kind) {
     clearInterval(clock);
@@ -248,7 +243,7 @@
   }
 
   root.dataset.phase = "ringing";
-  state.textContent = "Incoming call";
-  line("hint", SR ? "Answer, then talk to Kevin like a real call, or tap the replies." : "Answer, then tap your replies.");
-  button("Answer", answer, "answer");
+  state.textContent = "Ready to call";
+  line("hint", SR ? "Call the practice, then talk to Kevin like a real call, or tap the replies." : "Call the practice, then tap your replies.");
+  button("Call Bright Smile Dental", answer, "answer");
 })();

@@ -5,6 +5,11 @@
 <title>Yesly: Kevin, the AI phone assistant that answers your business calls</title>
 <meta name="description" content="Kevin is an AI phone assistant for South African businesses. He answers your calls, handles common questions, takes caller details and helps turn enquiries into bookings and sales. Free one-week trial. Early access.">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yesly.co.za/">
+<meta property="og:title" content="Yesly: Kevin answers your business calls when you can't">
+<meta property="og:description" content="An AI phone assistant for South African businesses. He answers in your business's name, books the job and sends you a summary of every call. Free one-week trial.">
+<meta property="og:image" content="https://yesly.co.za/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2334b96f'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230b2a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
@@ -365,8 +370,116 @@
   .join .msg:empty { display:none; } .join .msg { font-weight:600; color:var(--gold); } .join .msg.err { color:#b42318; }
   .join .small { font-size:13px; color:var(--soft); }
 
+
+  /* 7-part draft additions */
+  .card .tag { position:static; }
+  @media (max-width:520px) { .log { padding:var(--s2) var(--s2) var(--s1); } .log li b { font-size:15px; white-space:nowrap; } .log li span { font-size:13px; } }
+  .side-note { font-size:15px; color:var(--soft); }
+  .pain { display:grid; gap:var(--s3); margin-top:var(--s5); }
+  @media (min-width:900px) { .pain { grid-template-columns:repeat(3, 1fr); } }
+  .pain > div { padding:var(--s4) var(--s4) var(--s3); border-radius:24px; background:var(--mist); }
+  .pain h3 { font-size:24px; margin-bottom:var(--s1); }
+  .pain p { color:var(--soft); font-size:16px; }
+  @media (min-width:900px) { .flow.fg { grid-template-columns:repeat(3, 1fr); } }
+  #miss { background:var(--tint); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  #miss .wrap, #win .wrap { display:grid; gap:var(--s5); align-items:center; }
+  @media (min-width:900px) { #miss .wrap, #win .wrap { grid-template-columns:1fr 1fr; } }
+  #miss .lead, #win .lead { color:var(--soft); margin-top:var(--s3); }
+  .log { background:#fbfcfb; border-radius:28px; padding:var(--s3) var(--s3) var(--s2); box-shadow:0 0 0 1px var(--line), 0 40px 80px -50px #0b3d2766; max-width:440px; justify-self:center; width:100%; }
+  .log-h { font:800 24px var(--display); letter-spacing:-.03em; padding:0 6px var(--s2); }
+  .log ul { list-style:none; }
+  .log li { display:grid; grid-template-columns:30px 1fr auto; gap:10px; align-items:center; padding:13px 6px; border-top:1px solid var(--line); }
+  .log li::before { content:""; width:22px; height:22px; border-radius:50%; background:#fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 8l-8 8M8 11v5h5' fill='none' stroke='%23b42318' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .log li b { color:#b42318; font-weight:600; font-size:16px; }
+  .log li span { color:var(--soft); font-size:14px; }
+  .log .ex, #win .ex { font-size:13px; color:var(--soft); padding:10px 6px 0; }
+  @supports (animation-timeline: view()) {
+    .log li { animation:miss linear both; animation-timeline:view(); animation-range:entry 0% entry 60%; }
+    @keyframes miss { from { opacity:0; translate:0 14px; } }
+  }
+  .wins { list-style:none; display:grid; gap:14px; margin-top:var(--s4); }
+  .wins li { display:grid; grid-template-columns:30px 1fr; gap:10px; font-weight:500; }
+  .wins li::before { content:""; width:24px; height:24px; margin-top:1px; border-radius:50%; background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230d1f17' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 17px no-repeat; }
+  /* ===== level-up pass: liquid glass, light that follows the cursor, polish ===== */
+  :root { --glass:linear-gradient(140deg, #ffffffc7, #ffffff70); --glass-line:#ffffffd9; --shade:0 24px 48px -28px #0b3d2780; }
+  /* nav: a floating glass bar */
+  nav { top:12px; width:min(1184px, 100% - 24px); margin:12px auto 0; border:0; border-radius:20px; background:#ffffffa6;
+        backdrop-filter:blur(20px) saturate(170%); -webkit-backdrop-filter:blur(20px) saturate(170%);
+        box-shadow:inset 0 0 0 1px var(--glass-line), inset 0 1px 0 #fff, 0 12px 32px -18px #0b3d2766; overflow:hidden; }
+  nav .wrap { width:100%; padding-inline:12px 10px; }
+  nav { margin-bottom:-84px; }
+  .hero { padding-top:84px; }
+  @media (max-width:860px) { nav { margin-bottom:-124px; } .hero { padding-top:124px; } }
+  .progress { height:2px; }
+  .btn, nav .go { white-space:nowrap; }
+  /* soft green light behind sections, so the glass has something to bend */
+  .hero::before, .aura::before { content:""; position:absolute; z-index:-1; pointer-events:none; inset:0;
+    background:radial-gradient(38% 46% at 78% 34%, #34b96f40, #34b96f1f 45%, #34b96f00 72%),
+               radial-gradient(30% 36% at 96% 88%, #9fe3bf59, #9fe3bf00 70%),
+               radial-gradient(26% 30% at 8% 96%, #34b96f1f, #34b96f00 70%);
+    translate:calc(var(--px, 0) * 14px) calc(var(--py, 0) * 10px); transition:translate .6s var(--ease); }
+  .aura { position:relative; isolation:isolate; overflow-x:clip; }
+  #why.aura::before { background:radial-gradient(34% 50% at 90% 80%, #34b96f26, #34b96f00 70%), radial-gradient(30% 40% at 0% 20%, #9fe3bf40, #9fe3bf00 70%); }
+  #miss.aura::before { background:radial-gradient(40% 60% at 80% 50%, #b4231814, #b4231800 70%); }
+  #win.aura::before { background:radial-gradient(40% 60% at 75% 45%, #34b96f33, #34b96f00 70%), radial-gradient(30% 40% at 10% 90%, #9fe3bf40, #9fe3bf00 70%); }
+  /* glass surface + a sheen that follows the pointer */
+  .glass { position:relative; background:var(--glass) !important; backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+           box-shadow:inset 0 0 0 1px var(--glass-line), inset 0 1px 0 #fff, var(--shade); isolation:isolate; }
+  .glass::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1; opacity:0; transition:opacity .4s var(--ease);
+                  background:radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), #ffffffd9, #ffffff00 70%); }
+  .glass:hover::after { opacity:1; }
+  .pain > .glass { padding-top:var(--s4); }
+  .pain > .glass::before { content:""; display:block; width:36px; height:4px; border-radius:4px; background:var(--sun); margin-bottom:var(--s3); }
+  /* hero: glass chips float around the phone */
+  .chips { display:none; }
+  @media (min-width:1180px) {
+    .chips { display:block; position:absolute; inset:0; z-index:4; pointer-events:none; }
+    .chip { position:absolute; display:inline-flex; align-items:center; gap:10px; padding:12px 16px 12px 12px; border-radius:16px; font-size:15px; font-weight:600; white-space:nowrap;
+            background:var(--glass); backdrop-filter:blur(16px) saturate(170%); -webkit-backdrop-filter:blur(16px) saturate(170%);
+            box-shadow:inset 0 0 0 1px var(--glass-line), inset 0 1px 0 #fff, 0 18px 36px -20px #0b3d2799;
+            translate:calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth)); transition:translate .5s var(--ease);
+            animation:chipIn .8s var(--ease) backwards; }
+    .chip i { width:26px; height:26px; flex:none; border-radius:50%; background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230d1f17' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 17px no-repeat; }
+    .c1 { left:-170px; top:150px; --depth:-18px; animation-delay:.9s; }
+    .c2 { right:-56px; top:330px; --depth:22px; animation-delay:1.1s; }
+    .c3 { left:-140px; top:540px; --depth:-12px; animation-delay:1.3s; }
+    @keyframes chipIn { from { opacity:0; scale:.9; filter:blur(6px); } }
+  }
+  /* dark sections: a soft green light follows the cursor */
+  .rulebook, .line, .close { position:relative; isolation:isolate; }
+  .rulebook::before, .line::before, .close::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; transition:opacity .5s var(--ease);
+    background:radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), #34b96f2e, #34b96f00 65%); }
+  .rulebook:hover::before, .line:hover::before, .close:hover::before { opacity:1; }
+  .dial { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:inset 0 1px 0 #ffffff1f; }
+  /* magnetic main button */
+  .mag { will-change:transform; transition:background .2s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+  .btn.main { box-shadow:0 10px 24px -12px #1e8449b3, inset 0 1px 0 #ffffff59; }
+  /* example weekend board */
+  .board { border-radius:28px; padding:var(--s3); display:grid; gap:var(--s2); }
+  .board .card { box-shadow:none; }
+  .board-tag { display:flex; align-items:center; gap:10px; font-size:14px; line-height:1.35; color:var(--soft); padding:0 4px; }
+  .board-tag b { flex:none; padding:5px 12px; border-radius:99px; background:var(--ink); color:var(--white); font-size:13px; font-weight:700; }
+  .stats { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:var(--s2); }
+  .stats > div { display:flex; flex-direction:column; justify-content:center; gap:2px; padding:14px 16px; border-radius:18px; background:#ffffffb3; box-shadow:inset 0 0 0 1px var(--line); }
+  .stats b { font:800 34px/1 var(--display); letter-spacing:-.03em; color:var(--g); font-variant-numeric:tabular-nums; }
+  .stats span { font-size:14px; color:var(--soft); line-height:1.3; }
+  .stats .ringstat { flex-direction:row; align-items:center; gap:12px; }
+  .ringstat p { display:grid; gap:2px; }
+  .ringstat svg { width:56px; height:56px; flex:none; rotate:-90deg; }
+  .ringstat circle { fill:none; stroke:#dceae2; stroke-width:7; }
+  .ringstat .arc { stroke:var(--sun); stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:0; transition:stroke-dashoffset 1.4s var(--ease); }
+  .board.pending .arc { stroke-dashoffset:100; }
+  .board .ex { padding:0 6px; }
+  @media (max-width:520px) { .stats { grid-template-columns:1fr 1fr; } .stats .ringstat { grid-column:1 / -1; } }
+  /* polish: no tiny grey text, hanging quote marks, highlights that stand out */
+  .card .ex, .join .small, .log .ex, #win .ex { font-size:14px; }
+  .card blockquote { text-indent:-.42em; hanging-punctuation:first; }
+  ::selection { background:#34b96f59; }
+  @media (prefers-reduced-transparency:reduce) { nav, .glass, .chip { backdrop-filter:none; -webkit-backdrop-filter:none; background:#fff !important; } }
+
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
+    .board.pending .arc { stroke-dashoffset:0; }
     *, *::before, *::after { animation:none !important; transition:none !important; }
     [data-phase=won] .yes { opacity:1; }
   }
@@ -377,10 +490,8 @@
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#34B96F"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b2a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>yesly</a>
     <div class="links">
-      <a href="#ways">What he does</a>
+      <a href="#rules">Call rules</a>
       <a href="#how">How it works</a>
-      <a class="wide" href="#setup">Setup</a>
-      <a class="wide" href="#rules">Call rules</a>
       <a href="#packages">Packages</a>
       <a class="wide" href="#faq">Questions</a>
     </div>
@@ -393,16 +504,17 @@
   <div class="wrap">
     <div class="copy">
       <h1>Never miss a customer. <span class="hl">Never miss a sale.</span></h1>
-      <p class="lead"><strong>Meet Kevin, your AI phone assistant.</strong> Keep your numbers. When you're busy, on a job or closed, Kevin answers your business calls in your business's name, handles common questions, takes the caller's details and helps turn enquiries into bookings and sales. Anything he can't handle comes to your team, with a summary of every call straight away. <strong>Free one-week trial for the first businesses.</strong></p>
+      <p class="lead">You can't answer the phone with your hands full. <strong>Kevin, your AI phone assistant, can.</strong> He answers in your business's name, books the job and sends you a summary of every call. You keep your numbers.</p>
       <div class="actions">
-        <a class="btn main" href="#early">Get early access</a>
-        <a class="btn text" href="#demo">Try the sample call</a>
+        <a class="btn main mag" href="#early">Get early access</a>
+        <span class="side-note">Free for one week. Or try the sample call first.</span>
       </div>
       <div class="listen"><span>Hear Kevin answer a call (example, 52 s)</span><audio controls preload="none" src="audio/answer-call.mp3"></audio></div>
       
       <p class="status"><i></i>Early access. In final testing, opening to a small group of South African businesses first.</p>
     </div>
     <div class="device" id="demo">
+      <div class="chips" aria-hidden="true"><span class="chip c1"><i></i>Answered on the 1st ring</span><span class="chip c2"><i></i>Booked for Tuesday 9:00</span><span class="chip c3"><i></i>Summary in your inbox</span></div>
       <div class="rings" aria-hidden="true"><i style="--r:440px;--d:0s"></i><i style="--r:600px;--d:.5s"></i><i style="--r:760px;--d:1s"></i></div>
       <div class="phone">
         <div class="screen" data-call>
@@ -425,141 +537,118 @@
 </header>
 
 <main>
-<section id="ways">
-  <div class="wrap">
-    <h2>What Kevin does for you</h2>
-    <p class="lead">He answers your calls and calls back the people who asked, and every call ends with a clear next step and a summary in your inbox.</p>
-    <div class="ways fg">
-      <div class="way pick fi">
-        <p class="route" aria-hidden="true"><b>Missed call</b><i></i><b class="k">Kevin</b></p>
-        <h3>He answers the calls you miss</h3>
-        <p>Busy, on a job or closed? The call goes to Kevin. He answers in your business's name, gives your standard prices and books the job or sends the quote.</p>
-      </div>
-      <div class="way fi">
-        <p class="route" aria-hidden="true"><b>They asked</b><i></i><b class="k">Kevin calls</b></p>
-        <h3>He calls back the people who asked</h3>
-        <p>Someone fills in your form, WhatsApps you or leaves a missed call and asks to hear from you. Kevin phones them back quickly and helps them buy.</p>
-      </div>
-      <div class="way fi">
-        <p class="route" aria-hidden="true"><b>Every call</b><i></i><b class="k">Your inbox</b></p>
-        <h3>He tells you what happened</h3>
-        <p>After every call you get a short summary: who called, what they wanted, what Kevin agreed and anything your team needs to follow up.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
+<!-- 2. THE PROBLEM -->
+<section id="why" class="aura">
   <div class="wrap">
     <h2>A missed call is a sale someone else can take.</h2>
-    <p class="lead">When you're with a customer, on a job or closed for the night, calls ring out and call-backs wait. The customer can simply phone the next business. Kevin does nothing but these calls.</p>
-    <div class="versus fg">
-      <div class="side-a fi">
-        <h3>When nobody has time</h3>
-        <ul>
-          <li>The call rings out or goes to voicemail</li>
-          <li>People who asked for a call back wait, or never hear back</li>
-          <li>Staff juggle the phone and the customer in front of them</li>
-          <li>"I'll send you a quote" gets forgotten</li>
-          <li>No record of who called or what they wanted</li>
-        </ul>
-      </div>
-      <div class="side-b fi">
-        <h3>When Kevin handles it</h3>
-        <ul>
-          <li>Calls answered in your business's name, any hour</li>
-          <li>People who asked are called back quickly, with your standard prices</li>
-          <li>The job booked, or the quote sent, while they're on the line</li>
-          <li>Custom deals and people who want a person passed to you</li>
-          <li>A summary of every call in your inbox straight away</li>
-        </ul>
-      </div>
+    <p class="lead">You're with a customer, on a job or closed for the night. The phone rings out, and the caller simply phones the next business on Google.</p>
+    <div class="pain fg">
+      <div class="fi glass"><h3>The call rings out</h3><p>It goes to voicemail, and not every caller leaves a message.</p></div>
+      <div class="fi glass"><h3>The call-back waits</h3><p>People who asked to hear from you wait, or never hear back at all.</p></div>
+      <div class="fi glass"><h3>You're split in two</h3><p>Your staff juggle the phone and the customer standing in front of them.</p></div>
     </div>
   </div>
 </section>
 
+<!-- 3. THE GUIDE: empathy + why you can trust him -->
+<section id="rules" class="rulebook">
+  <div class="wrap">
+    <div class="side">
+      <h2>We built Kevin for owners who can't stop to answer.</h2>
+      <p class="lead">He does nothing but your calls, and he follows these rules on every single one. They're built into his code.</p>
+    </div>
+    <ol class="rules fg">
+      <li class="rule fi"><b aria-hidden="true">1</b><div><h3>He says he's an AI, straight away.</h3><p>He gives your business's name, says he's its AI assistant and says the call is recorded. South Africa's POPI Act expects that openness. <strong>Callers relax when nobody is trying to fool them.</strong></p></div></li>
+      <li class="rule fi"><b aria-hidden="true">2</b><div><h3>He asks for the booking.</h3><p>He recommends one option and asks for the yes. "Too expensive" gets a real answer, up to twice, without getting pushy. <strong>Anyone who says stop is respected right there.</strong></p></div></li>
+      <li class="rule fi"><b aria-hidden="true">3</b><div><h3>Only your prices.</h3><p>He gives the prices and offers you've given him, and nothing else. Anything custom goes to you to agree.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">4</b><div><h3>A person, whenever they want one.</h3><p>During your staff hours he puts the caller through with a short summary. After hours he takes a message and says when you'll call back.</p></div></li>
+      <li class="rule fi"><b aria-hidden="true">5</b><div><h3>No card details over the phone.</h3><p>Payment details go out by email. Every call is recorded and logged with its outcome and next step.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. THE PLAN: three steps -->
 <section id="how">
   <div class="wrap">
-    <h2>From a phone call to a booked job</h2>
-    <p class="lead">Four steps, and the first one is the only one that needs you.</p>
+    <h2>Three steps to a phone that always gets answered</h2>
+    <p class="lead">Only the first one needs you, and we do it together.</p>
     <ol class="flow fg">
-      <li class="stop fi"><span class="node">1</span><h3>Kevin learns your business</h3><p>Your price list, services, hours, areas and the questions customers always ask, loaded once at setup.</p><q>You check what he says before the first call.</q></li>
-      <li class="stop fi"><span class="node">2</span><h3>The calls go to Kevin</h3><p>Missed calls forward to him, and people who ask for a call back go on his list. You keep your numbers.</p><q>We set it up with you.</q></li>
-      <li class="stop fi"><span class="node">3</span><h3>He talks and closes</h3><p>He says he's an AI, finds out what they need, answers questions, recommends the right option and asks for the booking or the sale.</p><q>The yes happens on the call.</q></li>
-      <li class="stop fi"><span class="node">4</span><h3>You get the summary</h3><p>Who called, what they wanted, what was agreed and the next step, straight after the call. Custom deals come to you to finish.</p><q>Nothing slips through.</q></li>
+      <li class="stop fi"><span class="node">1</span><h3>Tell Kevin your business</h3><p>Your price list, services, hours, areas and the questions customers always ask. You check what he says before his first call.</p></li>
+      <li class="stop fi"><span class="node">2</span><h3>Send him your calls</h3><p>Just the ones you miss, all of them, or a new number for your adverts. You keep your numbers, and we set it up with you.</p></li>
+      <li class="stop fi"><span class="node">3</span><h3>Get bookings and summaries</h3><p>He answers, books and sends you what happened on every call. Custom deals come to you to finish.</p></li>
     </ol>
-    <div class="report">
-      <div class="txt"><h3>After every call, you know what happened</h3><p>Who called, what they asked, the price they were given, the outcome and the recording. It lands in your inbox the moment the call ends.</p></div>
-      <article class="card" aria-label="Example call summary">
-        <header><div><b>Bright Smile Dental</b><small>Today at 18:42, 2 min 40 s, after hours</small></div><span class="tag">Booked</span></header>
-        <dl><dt>Caller</dt><dd>New patient, Thandi</dd><dt>Wanted</dt><dd>A check-up and clean</dd><dt>Price given</dt><dd>R650, from your price list</dd><dt>Next step</dt><dd>Booked Tuesday 09:00, confirmation emailed at 18:45</dd><dt>Recording</dt><dd>Saved with the call</dd></dl>
-        <blockquote>"I couldn't get through earlier, so this is great. Tuesday works."</blockquote>
-        <p class="ex">Example summary. The business and the call are made up.</p>
-      </article>
-    </div>
   </div>
 </section>
 
-<section id="setup">
-  <div class="wrap">
-    <h2>If Kevin answers your calls, set it up your way</h2>
-    <p class="lead">We set this up with you when you start. Your existing numbers stay yours.</p>
-    <div class="ways fg">
-      <div class="way fi">
-        <p class="route" aria-hidden="true"><b>Missed call</b><i></i><b class="k">Kevin</b></p>
-        <h3>Missed calls only</h3>
-        <p>You answer as usual. When you don't pick up, the line is busy or you're closed, the call goes to Kevin.</p>
-      </div>
-      <div class="way pick fi">
-        <p class="route" aria-hidden="true"><b>Every call</b><i></i><b class="k">Kevin</b><i></i><b>Your staff</b></p>
-        <h3>All your calls</h3>
-        <p>Kevin answers every call first. When a caller needs your staff, he puts them through with a one-line summary. If nobody picks up, he takes a message and says when you'll call back.</p>
-      </div>
-      <div class="way fi">
-        <p class="route" aria-hidden="true"><b>New number</b><i></i><b class="k">Kevin</b></p>
-        <h3>Kevin's own number</h3>
-        <p>A new number for your adverts, Google listing or website, answered by Kevin from the first ring.</p>
-      </div>
-    </div>
-    <p class="note">Moving your current number across to Yesly comes later. Not sure which fits? <a href="#early">Ask us</a>.</p>
-  </div>
-</section>
-
+<!-- 5. ONE CALL TO ACTION -->
 <section id="call" class="line">
   <div class="wrap">
     <div>
-      <h2>Call Kevin now</h2>
-      <p class="lead">Kevin will answer Yesly's own phone line. Ask him anything: he'll explain how Yesly works for your business and help you start your free week. The number goes up here as soon as the line opens.</p>
-      <div class="actions">
-        <a class="btn main" href="#early">Ask for a call back</a>
-        <a class="btn text" href="#demo">Try the sample call</a>
-      </div>
+      <h2>Try Kevin free for a week.</h2>
+      <p class="lead">Yesly is opening to a small group of South African businesses first. Nothing to pay and nothing to sign to join the list.</p>
+      <a class="btn main" href="#early">Get early access</a>
     </div>
     <div class="dial">
-      <small>Yesly's demo line</small>
+      <small>Yesly's own line, answered by Kevin</small>
       <strong class="num">Opening <span>soon</span></strong>
       <ol>
         <li>Call the number from any phone</li>
         <li>Kevin answers, says he's an AI and asks how he can help</li>
-        <li>Ask your questions, then start the free week on the call</li>
+        <li>Ask your questions, then start your free week on the call</li>
       </ol>
     </div>
   </div>
 </section>
 
-<section id="rules" class="rulebook">
+<!-- 6. WHAT FAILURE LOOKS LIKE -->
+<section id="miss" class="aura">
   <div class="wrap">
-    <div class="side">
-      <h2>Sells hard. Plays fair.</h2>
-      <p class="lead">These rules are built into Kevin's code, so they hold on every single call.</p>
+    <div class="txt">
+      <h2>If nothing changes, Monday looks like this.</h2>
+      <p class="lead">A screen of missed calls, and no idea which ones were customers. Some called once and found someone else. The quote you promised on Friday is still in your head.</p>
     </div>
-    <ol class="rules fg">
-      <li class="rule fi"><b aria-hidden="true">1</b><div><h3>He says he's an AI, straight away.</h3><p>Whether he answers or calls back, he gives your business's name, says he's its AI assistant and says the call is recorded. South Africa's POPI Act expects that openness, and he answers truthfully if asked. <strong>Callers relax when nobody is trying to fool them.</strong></p></div></li>
-      <li class="rule fi"><b aria-hidden="true">2</b><div><h3>He asks for the sale.</h3><p>He recommends one option and asks for the booking. "Too expensive" or "let me think" gets a real answer: he asks what's behind it and answers the real concern, up to twice, without getting pushy. <strong>Anyone who says stop is respected right there, and not called again.</strong></p></div></li>
-      <li class="rule fi"><b aria-hidden="true">3</b><div><h3>Only your prices.</h3><p>He gives the prices and offers you've given him, and nothing else. He never makes up a price or a discount. Anything custom goes to you to agree.</p></div></li>
-      <li class="rule fi"><b aria-hidden="true">4</b><div><h3>A person, whenever they want one.</h3><p>During your staff hours he puts the caller through to your team with a short summary. After hours he takes a message and tells them when you'll call back.</p></div></li>
-      <li class="rule fi"><b aria-hidden="true">5</b><div><h3>Payment stays safe, and every call is on record.</h3><p>He never takes card numbers or bank details over the phone; payment details go out by email. Each call is recorded and logged with its outcome and next step. <strong>Nothing falls through the cracks.</strong></p></div></li>
-    </ol>
+    <div class="log glass" aria-label="Example missed-call list">
+      <p class="log-h">Missed calls</p>
+      <ul>
+        <li><b>Unknown number</b><span>Saturday 07:12</span></li>
+        <li><b>Unknown number</b><span>Saturday 13:40</span></li>
+        <li><b>082 ••• 4417</b><span>Saturday 18:05</span></li>
+        <li><b>Unknown number</b><span>Sunday 09:31</span></li>
+        <li><b>Unknown number</b><span>Sunday 16:58</span></li>
+        <li><b>071 ••• 2290</b><span>Monday 06:47</span></li>
+      </ul>
+      <p class="ex">Example. Not real calls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHAT SUCCESS LOOKS LIKE -->
+<section id="win" class="aura">
+  <div class="wrap">
+    <div class="txt">
+      <h2>With Kevin, Monday starts with bookings.</h2>
+      <p class="lead">Every call was answered in your name. The jobs are in the diary and you know exactly who called and why.</p>
+      <ul class="wins">
+        <li>Calls answered any hour, even when you're on a job</li>
+        <li>People who asked are called back quickly, with your prices</li>
+        <li>Custom deals and people who want a person passed to you</li>
+        <li>A summary of every call in your inbox straight away</li>
+      </ul>
+    </div>
+    <div class="board glass" aria-label="Example dashboard with made-up numbers, not real results">
+    <p class="board-tag"><b>Example</b>What a weekend could look like for a made-up dental practice. Not real Yesly results.</p>
+    <div class="stats">
+      <div class="ringstat"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="arc" cx="32" cy="32" r="27" pathLength="100"/></svg><p><b data-count="14">14</b><span>calls answered</span></p></div>
+      <div><b data-count="6">6</b><span>jobs booked</span></div>
+      <div><b data-count="2">2</b><span>passed to you</span></div>
+    </div>
+    <article class="card" aria-label="Example call summary">
+      <header><div><b>Bright Smile Dental</b><small>Saturday at 18:42, 2 min 40 s, after hours</small></div><span class="tag">Booked</span></header>
+      <dl><dt>Caller</dt><dd>New patient, Thandi</dd><dt>Wanted</dt><dd>A check-up and clean</dd><dt>Price given</dt><dd>R650, from your price list</dd><dt>Next step</dt><dd>Booked Tuesday 09:00, confirmation emailed</dd><dt>Recording</dt><dd>Saved with the call</dd></dl>
+      <blockquote>"I couldn't get through earlier, so this is great. Tuesday works."</blockquote>
+    </article>
+    <p class="ex">Example weekend. The business, the call and the numbers are made up.</p>
+    </div>
   </div>
 </section>
 
@@ -779,6 +868,47 @@
   }));
 
   onScroll();
+
+  // cursor: light and glass sheen follow the pointer, chips drift, one magnetic button (mouse only, not with reduced motion)
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !calm) {
+    const hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener("pointerleave", () => { hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0); });
+    document.querySelectorAll(".glass, .rulebook, .line, .close").forEach(el => el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }));
+    document.querySelectorAll(".mag").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .25).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + "px)";
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  // example board: the ring fills and the numbers count up once, when it comes into view
+  const board = document.querySelector(".board");
+  if (board && !calm && "IntersectionObserver" in window) {
+    const nums = [...board.querySelectorAll("[data-count]")];
+    board.classList.add("pending"); nums.forEach(n => n.textContent = "0");
+    new IntersectionObserver((ents, obs) => {
+      if (!ents[0].isIntersecting) return;
+      obs.disconnect(); requestAnimationFrame(() => board.classList.remove("pending"));
+      const t0 = performance.now();
+      (function tick(t){
+        const k = Math.min(1, (t - t0) / 1200), ease = 1 - Math.pow(1 - k, 3);
+        nums.forEach(n => n.textContent = Math.round(+n.dataset.count * ease));
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, {threshold:.4}).observe(board);
+  }
 })();
 </script>
 </body>

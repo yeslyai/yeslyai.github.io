@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yesly: Kevin, the AI phone assistant that answers your business calls</title>
-<meta name="description" content="Kevin is an AI phone assistant for South African businesses. He answers your calls, handles common questions, takes caller details and helps turn enquiries into bookings and sales. Free one-week trial. Early access.">
+<meta name="description" content="Kevin is an AI phone assistant for South African businesses. He answers your calls, handles common questions, takes caller details and helps turn enquiries into bookings and sales. Early access: 25% off your first month.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:url" content="https://yesly.co.za/">
 <meta property="og:title" content="Yesly: Kevin answers your business calls when you can't">
-<meta property="og:description" content="An AI phone assistant for South African businesses. He answers in your business's name, books the job and sends you a summary of every call. Free one-week trial.">
+<meta property="og:description" content="An AI phone assistant for South African businesses. He answers in your business's name, books the job and sends you a summary of every call. Early access: 25% off your first month.">
 <meta property="og:image" content="https://yesly.co.za/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2334b96f'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%230b2a1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -475,7 +475,201 @@
   .card .ex, .join .small, .log .ex, #win .ex { font-size:14px; }
   .card blockquote { text-indent:-.42em; hanging-punctuation:first; }
   ::selection { background:#34b96f59; }
-  @media (prefers-reduced-transparency:reduce) { nav, .glass, .chip { backdrop-filter:none; -webkit-backdrop-filter:none; background:#fff !important; } }
+
+  /* ===== spec pass 21 Dec (ChatGPT design brief): floating pill nav with sliding glass indicator, hero float, mobile menu + sticky offer, reveals ===== */
+  :root { --spring:cubic-bezier(.22, 1, .36, 1); }
+  nav { width:min(880px, 100% - 32px); border-radius:999px; margin:12px auto -78px; overflow:visible; transition:box-shadow .3s var(--spring), background .3s var(--spring); }
+  nav.scrolled { background:#ffffffc7; box-shadow:inset 0 0 0 1px var(--glass-line), inset 0 1px 0 #fff, 0 20px 48px -16px #072a1b99; }
+  nav .wrap { height:66px; padding-inline:22px 10px; gap:2px; }
+  nav .links { position:relative; }
+  nav .links a { position:relative; z-index:1; font-size:15px; padding:0 16px; border-radius:999px; background:none !important; transition:color .2s; }
+  nav .links a.is-active { color:var(--g); }
+  nav .go { border-radius:999px; padding:0 22px; }
+  nav .panel-go, .menu-btn { display:none; }
+  .progress { left:30px; right:30px; border-radius:2px; }
+  .pill { position:absolute; left:0; top:50%; width:0; height:40px; margin-top:-20px; border-radius:999px; pointer-events:none; opacity:0;
+          background:#1e84491f; box-shadow:inset 0 0 0 1px #1e84492e, inset 0 1px 0 #ffffffb3;
+          transition:transform 420ms var(--spring), width 420ms var(--spring), opacity 250ms; }
+  .pill.on { opacity:1; }
+  @media (max-width:860px) {
+    html { scroll-padding-top:92px; }
+    nav { width:calc(100% - 32px); margin:12px auto -70px; }
+    nav .wrap { flex-wrap:nowrap; height:58px; padding:0 7px 0 20px; row-gap:0; }
+    .hero { padding-top:80px; }
+    .menu-btn { display:inline-grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:#1e84491f; color:var(--ink); }
+    nav > .wrap > .go { display:none; }
+    nav .links { position:absolute; top:calc(100% + 8px); left:0; right:0; order:0; width:auto; margin:0; overflow:visible; flex-direction:column; gap:2px; padding:10px; border-radius:26px;
+                 background:#ffffffeb; backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+                 box-shadow:inset 0 0 0 1px var(--glass-line), 0 24px 50px -18px #072a1bad;
+                 opacity:0; translate:0 8px; visibility:hidden; pointer-events:none; transition:opacity 200ms var(--spring), translate 200ms var(--spring), visibility 200ms; }
+    nav.open .links { opacity:1; translate:0 0; visibility:visible; pointer-events:auto; }
+    nav .links a { min-height:50px; font-size:17px; padding:0 18px; }
+    nav .links .wide { display:flex; }
+    nav .links .panel-go { display:flex; justify-content:center; margin-top:6px; background:var(--sun) !important; color:var(--ink); font-weight:700; }
+    .pill { display:none; }
+  }
+  /* hero: the phone floats a little; it holds still while someone is on the call */
+  .phone { animation:floatCard 6s ease-in-out infinite; }
+  @keyframes floatCard { 50% { translate:0 -10px; } }
+  .phone:hover, .hero:has([data-phase=live]) .phone, .hero:has([data-phase=won]) .phone, .hero:has([data-phase=lost]) .phone { animation-play-state:paused; }
+  /* mobile: the offer stays one tap away, and steps aside at the sign-up form */
+  .sticky-cta { display:none; }
+  @media (max-width:767px) {
+    body { padding-bottom:92px; }
+    .sticky-cta { display:block; position:fixed; left:16px; right:16px; bottom:max(12px, env(safe-area-inset-bottom)); z-index:30; padding:8px; border-radius:24px;
+                  background:#ffffffc2; backdrop-filter:blur(20px) saturate(170%); -webkit-backdrop-filter:blur(20px) saturate(170%);
+                  box-shadow:inset 0 0 0 1px var(--glass-line), inset 0 1px 0 #fff, 0 18px 40px -16px #072a1bb3;
+                  transition:translate .35s var(--spring), opacity .25s; }
+    .sticky-cta a { display:flex; justify-content:center; align-items:center; min-height:52px; border-radius:16px; background:var(--sun); color:var(--ink); font-weight:700; font-size:16px; text-decoration:none; box-shadow:inset 0 1px 0 #ffffff59; }
+    .sticky-cta.away { translate:0 150%; opacity:0; pointer-events:none; }
+  }
+  /* reveal on scroll: content stays visible if the script does not run */
+  .js .reveal { opacity:0; translate:0 22px; transition:opacity 650ms var(--spring), translate 650ms var(--spring); transition-delay:var(--d, 0ms); }
+  .js .reveal.in { opacity:1; translate:0 0; }
+  /* how it works: the line draws itself */
+  .js .flow::before { transform:scaleX(0); transform-origin:left; transition:transform 700ms var(--spring) .25s; }
+  .js .flow.in::before { transform:none; }
+  @media (max-width:899px) { .js .flow::before { transform:scaleY(0); transform-origin:top; } .js .flow.in::before { transform:none; } }
+  /* questions: smooth open and close where the browser supports it */
+  .qs details { interpolate-size:allow-keywords; }
+  .qs details::details-content { block-size:0; overflow:clip; transition:block-size 280ms var(--spring), content-visibility 280ms allow-discrete; }
+  .qs details[open]::details-content { block-size:auto; }
+  @media (prefers-reduced-motion:reduce) { .js .reveal { opacity:1; translate:0 0; } .js .flow::before { transform:none; } .phone { animation:none; } }
+
+  /* ===== liquid pass 21 Dec: see-through glass, bright edges, light that moves, a nav that adapts to dark sections ===== */
+  :root { --glass:linear-gradient(140deg, #ffffff94, #ffffff38); --glass-line:#ffffffb8; }
+  .glass { backdrop-filter:blur(22px) saturate(190%) brightness(1.04); -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+           box-shadow:inset 0 0 0 1px #ffffffa6, inset 0 1.5px 0 #fffffff2, inset 0 -1px 0 #ffffff59, inset 14px 0 26px -18px #ffffff99, var(--shade); }
+  /* colour drifting behind the nav, so the glass has something to bend */
+  .hero::after { content:""; position:absolute; z-index:-1; pointer-events:none; inset:-10% -10% auto -10%; height:62%;
+    background:radial-gradient(26% 42% at 22% 34%, #34b96f66, #34b96f00 70%), radial-gradient(22% 40% at 64% 16%, #0b3d2740, #0b3d2700 70%), radial-gradient(20% 36% at 88% 46%, #34b96f40, #34b96f00 70%);
+    animation:drift 20s ease-in-out infinite alternate; }
+  @keyframes drift { to { translate:5% 7%; scale:1.08; } }
+  nav, nav.scrolled { background:linear-gradient(135deg, #ffffff7a, #ffffff2e); color:var(--ink);
+    backdrop-filter:blur(14px) saturate(200%) brightness(1.05); -webkit-backdrop-filter:blur(14px) saturate(200%) brightness(1.05);
+    box-shadow:inset 0 0 0 1px #ffffffb3, inset 0 1.5px 0 #fffffff5, inset 0 -1px 0 #ffffff66, inset 16px 0 28px -20px #ffffffb3, inset -16px 0 28px -20px #ffffff99, 0 18px 40px -22px #072a1b80; }
+  nav.scrolled { box-shadow:inset 0 0 0 1px #ffffffb3, inset 0 1.5px 0 #fffffff5, inset 0 -1px 0 #ffffff66, inset 16px 0 28px -20px #ffffffb3, inset -16px 0 28px -20px #ffffff99, 0 22px 50px -20px #072a1bb3; }
+  nav::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg, #ffffff8c, #ffffff00 46%); }
+  nav::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .4s var(--ease);
+               background:radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), #ffffffcc, #ffffff00 70%); }
+  nav:hover::after { opacity:1; }
+  nav .wrap { position:relative; z-index:1; }
+  .pill { background:linear-gradient(180deg, #34b96f3d, #34b96f1c); box-shadow:inset 0 0 0 1px #ffffffd9, inset 0 1.5px 0 #fff, 0 8px 16px -8px #1e844980;
+          transition:transform 540ms cubic-bezier(.34, 1.45, .5, 1), width 540ms cubic-bezier(.34, 1.45, .5, 1), opacity 250ms; }
+  .chip { background:var(--glass); }
+  /* over a dark section the nav turns to dark glass with light text */
+  nav.dark, nav.dark.scrolled { background:linear-gradient(135deg, #072a1b94, #0b3d2d52); color:#fff;
+    box-shadow:inset 0 0 0 1px #ffffff38, inset 0 1.5px 0 #ffffff59, inset 0 -1px 0 #ffffff1a, 0 18px 40px -20px #000000b3; }
+  nav.dark::before { background:linear-gradient(180deg, #ffffff2e, #ffffff00 46%); }
+  nav.dark::after { background:radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), #ffffff40, #ffffff00 70%); }
+  nav.dark .logo { color:#fff !important; }
+  nav.dark .links a, nav.dark .links a.is-active { color:#fff; }
+  nav.dark .pill { background:linear-gradient(180deg, #ffffff33, #ffffff14); box-shadow:inset 0 0 0 1px #ffffff4d, inset 0 1px 0 #ffffff66; }
+  nav.dark .menu-btn { background:#ffffff26; color:#fff; }
+  @media (max-width:860px) {
+    nav .links { background:#fffffff2; box-shadow:inset 0 0 0 1px #ffffffb3, inset 0 1.5px 0 #ffffffe6, 0 24px 50px -18px #072a1bad; }
+    nav.dark .links { background:#072a1bf5; box-shadow:inset 0 0 0 1px #ffffff2e, inset 0 1.5px 0 #ffffff40, 0 24px 50px -18px #000000b3; }
+  }
+  .sticky-cta { background:#ffffff85; }
+  /* Chromium only: the glass also bends what is behind it. Other browsers keep the plain blur above. */
+  @supports (backdrop-filter:url(#liquid)) {
+    nav, nav.scrolled, nav.dark, nav.dark.scrolled, .chip, .sticky-cta { backdrop-filter:blur(8px) url(#liquid) saturate(200%) brightness(1.05); }
+  }
+  #why.aura::before { background:radial-gradient(34% 50% at 92% 78%, #34b96f47, #34b96f00 70%), radial-gradient(30% 40% at 0% 20%, #9fe3bf70, #9fe3bf00 70%), radial-gradient(24% 44% at 38% 74%, #34b96f3d, #34b96f00 70%), radial-gradient(22% 40% at 66% 66%, #0b3d2724, #0b3d2700 70%); }
+  /* Windows "Transparency effects" off reports as reduced transparency: keep the glass and its blur, just with more tint so text stays easy to read */
+  @media (prefers-reduced-transparency:reduce) {
+    :root { --glass:linear-gradient(140deg, #ffffffd6, #ffffff9e); }
+    nav, nav.scrolled { background:linear-gradient(135deg, #ffffffd1, #ffffff94); }
+    nav.dark, nav.dark.scrolled { background:linear-gradient(135deg, #072a1bdb, #0b3d2dad); }
+    .sticky-cta { background:#ffffffc7; }
+  }
+
+  /* ===== cards pass 21 Dec: every card becomes floating liquid glass (the hover-blur focus stays) ===== */
+  :root { --card:linear-gradient(145deg, #ffffffa6, #ffffff47); --rim:inset 0 0 0 1px #ffffffb8, inset 0 1.5px 0 #fffffff0, inset 0 -1px 0 #ffffff59, inset 14px 0 26px -18px #ffffff99;
+          --shade:0 30px 56px -28px #0b3d27a6, 0 10px 22px -14px #0b3d2759; --float:var(--shade);
+          --dcard:linear-gradient(145deg, #ffffff2e, #ffffff0f); --drim:inset 0 0 0 1px #ffffff38, inset 0 1.5px 0 #ffffff66, inset 0 -1px 0 #ffffff14; --dfloat:0 30px 56px -26px #000000b8, 0 10px 22px -14px #00000066; }
+  .blur-card, .terms li, .qs details, .join, .stop::before, .plans > .col:not(.labels):not(.pro) {
+    background:var(--card); backdrop-filter:blur(20px) saturate(185%); -webkit-backdrop-filter:blur(20px) saturate(185%); box-shadow:var(--rim), var(--float); }
+  /* colour behind the glass, so it has something to bend */
+  #how, #faq, #packages, #early, .rulebook, .line { position:relative; isolation:isolate; }
+  #how::before, #faq::before, #packages::before, #early::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(32% 30% at 18% 70%, #34b96f3d, #34b96f00 70%), radial-gradient(30% 28% at 82% 36%, #9fe3bf80, #9fe3bf00 70%), radial-gradient(26% 26% at 52% 90%, #34b96f33, #34b96f00 70%), radial-gradient(20% 22% at 60% 12%, #0b3d2720, #0b3d2700 70%); }
+  .rulebook { background:radial-gradient(38% 20% at 88% 10%, #34b96f47, #34b96f00 70%), radial-gradient(34% 22% at 62% 48%, #1e84494d, #1e844900 70%), radial-gradient(34% 22% at 92% 86%, #34b96f3d, #34b96f00 70%), radial-gradient(26% 18% at 40% 70%, #34b96f26, #34b96f00 70%), var(--g2); }
+  .line { background:radial-gradient(40% 60% at 85% 30%, #34b96f47, #34b96f00 70%), radial-gradient(34% 50% at 10% 90%, #1e84494d, #1e844900 70%), var(--g2); }
+  /* 1 to 5: the call rules */
+  .rules { display:grid; gap:18px; border-bottom:0; }
+  .rule { border-top:0; padding:30px 34px; border-radius:26px; background:var(--dcard); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:var(--drim), var(--dfloat); }
+  .rule b { font-size:56px; }
+  @media (max-width:599px) { .rule { padding:22px 20px; } .rule b { font-size:42px; } }
+  /* how it works: each step floats on its own glass */
+  .stop::before { content:""; position:absolute; inset:-22px -14px; border-radius:26px; z-index:0; pointer-events:none; }
+  .stop > h3, .stop > p, .stop > q { position:relative; z-index:1; }
+  /* prices */
+  @media (min-width:900px) {
+    .plans { column-gap:16px; }
+    .plans > .col:not(.labels) { margin:-20px 0; padding:20px 0; border-radius:26px; }
+    .plans > .col.pro { background:linear-gradient(150deg, #176b41e6, #0b3d27db 55%, #072a1bdb); backdrop-filter:blur(20px) saturate(185%); -webkit-backdrop-filter:blur(20px) saturate(185%);
+                        box-shadow:var(--drim), 0 36px 62px -26px #072a1bd9, 0 12px 24px -14px #072a1b80; }
+  }
+  @media (max-width:899px) {
+    .col { border:0 !important; }
+    .col:not(.pro) { border-radius:26px; }
+    .col.pro { background:linear-gradient(150deg, #176b41e6, #0b3d27db 55%, #072a1bdb); box-shadow:var(--drim), 0 36px 62px -26px #072a1bd9; }
+  }
+  /* terms under the packages */
+  .terms li { padding:22px 24px; border-top:0; border-radius:22px; }
+  .terms li::before { content:""; display:block; width:30px; height:3px; border-radius:3px; background:var(--sun); margin-bottom:12px; }
+  /* questions */
+  .qs details, .qs details:last-child { border:0; margin-bottom:12px; padding:0 26px; border-radius:22px; }
+  .qs details[open] { box-shadow:var(--rim), 0 34px 60px -26px #0b3d27b8, 0 12px 24px -14px #0b3d2766; }
+  /* sign-up form, the example cards, the dark number box */
+  .join { border:0; border-radius:28px; }
+  .board .card, .log .card { background:#ffffffb8; }
+  .dial { background:var(--dcard); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); box-shadow:var(--drim), var(--dfloat); border:0; }
+
+  /* tuning: more colour behind the glass + a bright top-left highlight so it reads as glass, not white cards */
+  :root { --card:radial-gradient(130% 90% at 0% 0%, #ffffffd9, #ffffff00 58%), linear-gradient(150deg, #ffffff80, #d9f3e57a); }
+  #how::before, #faq::before, #packages::before, #early::before, #miss::before, #win::before {
+    background:radial-gradient(30% 34% at 14% 62%, #34b96f6b, #34b96f00 72%), radial-gradient(28% 32% at 52% 30%, #9fe3bfa6, #9fe3bf00 72%), radial-gradient(30% 34% at 88% 70%, #34b96f5c, #34b96f00 72%), radial-gradient(22% 26% at 70% 8%, #0b3d2730, #0b3d2700 70%); }
+  #miss, #win { position:relative; isolation:isolate; }
+  #miss::before, #win::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; }
+  .log, .board { background:var(--card) !important; backdrop-filter:blur(20px) saturate(185%); -webkit-backdrop-filter:blur(20px) saturate(185%); box-shadow:var(--rim), var(--float) !important; border:0; }
+  .board .card { background:#ffffff7a; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .plans > .col:not(.labels):not(.pro) { background:var(--card); }
+
+  .plans { position:relative; isolation:isolate; }
+  .plans::before { content:""; position:absolute; inset:-30px -40px; z-index:-1; pointer-events:none;
+    background:radial-gradient(24% 30% at 26% 40%, #34b96f6e, #34b96f00 98%), radial-gradient(24% 30% at 76% 64%, #34b96f66, #34b96f00 98%), radial-gradient(22% 24% at 54% 26%, #9fe3bfb3, #9fe3bf00 98%), radial-gradient(20% 22% at 40% 76%, #9fe3bf99, #9fe3bf00 98%); }
+  #miss::before { background:radial-gradient(22% 36% at 72% 40%, #34b96f61, #34b96f00 72%), radial-gradient(18% 30% at 92% 78%, #f0928533, #f0928500 72%), radial-gradient(22% 30% at 30% 85%, #9fe3bf80, #9fe3bf00 72%); }
+
+  /* ===== pay by card (Paystack, public key only) ===== */
+  .c.buy { min-height:92px; border-top:1px solid var(--line); }
+  .buy-btn { width:100%; padding:15px 18px; border:0; border-radius:999px; background:var(--sun); color:var(--ink); font:700 16px var(--display); cursor:pointer; box-shadow:inset 0 1.5px 0 #ffffff80, 0 12px 24px -12px #1e8449; transition:transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .buy-btn:hover { transform:translateY(-2px); box-shadow:inset 0 1.5px 0 #ffffff80, 0 18px 30px -12px #1e8449; }
+  .buy-btn:focus-visible, .pay-go:focus-visible, .pay-x:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  dialog#pay { margin:auto; inset:0; border:0; padding:0; border-radius:28px; width:min(480px, calc(100% - 28px)); max-height:calc(100dvh - 28px); overflow:auto; color:var(--ink); background:linear-gradient(150deg, #ffffffeb, #eaf8f0e6); backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 0 0 1px #ffffffd0, 0 40px 80px -30px #072a1bcc; }
+  dialog#pay::backdrop { background:#072a1b8c; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .pay-in { padding:30px 28px 26px; position:relative; }
+  .pay-in h2 { font:800 28px/1.1 var(--display); letter-spacing:-.03em; margin-bottom:14px; }
+  .pay-x { position:absolute; top:14px; right:16px; width:40px; height:40px; border:0; border-radius:50%; background:#ffffffb3; font-size:26px; line-height:1; cursor:pointer; color:var(--ink); }
+  .pay-test { background:#fff4c7; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:600; margin-bottom:12px; }
+  .pay-sum { margin:6px 0 12px; }
+  .pay-sum div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+  .pay-sum s { color:var(--soft); margin-left:6px; }
+  .pay-sum dd { font-weight:700; }
+  .pay-sum .tot { font:800 20px var(--display); } .pay-sum .tot dd { color:var(--g); }
+  .pay-note { font-size:13.5px; color:var(--soft); margin-bottom:14px; }
+  #payform label { display:block; font-size:14px; font-weight:600; margin-bottom:12px; }
+  #payform input:not([type=checkbox]) { display:block; width:100%; margin-top:6px; padding:12px 14px; border:1px solid #0b3d2733; border-radius:14px; background:#ffffffcc; font:400 16px var(--body, inherit); }
+  #payform .agree { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+  #payform .agree input { margin-top:4px; width:20px; height:20px; accent-color:var(--g); }
+  #payform.linkmode .pay-fields { display:none; }
+  #paymsg { min-height:22px; font-size:14px; color:#b42318; margin-bottom:6px; }
+  .pay-go { width:100%; padding:16px 20px; border:0; border-radius:999px; background:var(--g); color:#fff; font:700 17px var(--display); cursor:pointer; }
+  .pay-go:disabled { opacity:.6; cursor:wait; }
+  .testchip { position:fixed; left:12px; bottom:12px; z-index:60; background:#fff4c7; color:#3b2f00; padding:6px 12px; border-radius:999px; font:700 12px var(--display); box-shadow:0 6px 16px -6px #0006; pointer-events:none; }
+  @media (max-width:767px) { .testchip { bottom:auto; top:6px; left:50%; translate:-50% 0; } }
+  @media (prefers-reduced-transparency:reduce) { :root { --card:linear-gradient(145deg, #ffffffdb, #ffffffa3); --dcard:linear-gradient(145deg, #ffffff3d, #ffffff24); } }
 
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
@@ -483,22 +677,29 @@
     *, *::before, *::after { animation:none !important; transition:none !important; }
     [data-phase=won] .yes { opacity:1; }
   }
+  .buy { display:none !important; }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.014" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#34B96F"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0b2a1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>yesly</a>
-    <div class="links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14M5 16h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="links" id="menu">
+      <span class="pill" aria-hidden="true"></span>
       <a href="#rules">Call rules</a>
       <a href="#how">How it works</a>
       <a href="#packages">Packages</a>
       <a class="wide" href="#faq">Questions</a>
+      <a class="go panel-go" href="#early">25% off your first month</a>
     </div>
     <a class="go" href="#early">Get early access</a>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </nav>
+<div class="sticky-cta" aria-label="Early access offer"><a href="#early">25% off your first month</a></div>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -507,7 +708,7 @@
       <p class="lead">You can't answer the phone with your hands full. <strong>Kevin, your AI phone assistant, can.</strong> He answers in your business's name, books the job and sends you a summary of every call. You keep your numbers.</p>
       <div class="actions">
         <a class="btn main mag" href="#early">Get early access</a>
-        <span class="side-note">Free for one week. Or try the sample call first.</span>
+        <span class="side-note">25% off your first month. Or try the sample call first.</span>
       </div>
       <div class="listen"><span>Hear Kevin answer a call (example, 52 s)</span><audio controls preload="none" src="audio/answer-call.mp3"></audio></div>
       
@@ -584,8 +785,8 @@
 <section id="call" class="line">
   <div class="wrap">
     <div>
-      <h2>Try Kevin free for a week.</h2>
-      <p class="lead">Yesly is opening to a small group of South African businesses first. Nothing to pay and nothing to sign to join the list.</p>
+      <h2>Get 25% off your first month.</h2>
+      <p class="lead">Yesly is opening to a small group of South African businesses first. Join the early-access list to reserve your place in the first group. Your first month is 25% off. Joining the list costs nothing and you sign nothing.</p>
       <a class="btn main" href="#early">Get early access</a>
     </div>
     <div class="dial">
@@ -594,7 +795,7 @@
       <ol>
         <li>Call the number from any phone</li>
         <li>Kevin answers, says he's an AI and asks how he can help</li>
-        <li>Ask your questions, then start your free week on the call</li>
+        <li>Ask your questions, then sign up on the call</li>
       </ol>
     </div>
   </div>
@@ -670,6 +871,7 @@
         <div class="c">Big product list lookup</div>
         <div class="c">Priority setup</div>
         <div class="c">Monthly call review</div>
+        <div class="c buy"></div>
       </div>
       <div class="col fi">
         <div class="c h">Starter <em class="tag alt">Our pick for small businesses</em></div>
@@ -688,6 +890,7 @@
         <div class="c" data-l="Big product list lookup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Priority setup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Monthly call review"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c buy"><button type="button" class="buy-btn" data-plan="starter">Pay for Starter by card</button></div>
       </div>
       <div class="col pro fi">
         <div class="c h">Growth <em class="tag">Our pick for most businesses</em></div>
@@ -706,6 +909,7 @@
         <div class="c" data-l="Big product list lookup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Priority setup"><span class="no" role="img" aria-label="Not included"></span></div>
         <div class="c" data-l="Monthly call review"><span class="no" role="img" aria-label="Not included"></span></div>
+        <div class="c buy"><button type="button" class="buy-btn" data-plan="growth">Pay for Growth by card</button></div>
       </div>
       <div class="col fi">
         <div class="c h">Pro <em class="tag alt">Our pick for larger businesses</em></div>
@@ -724,16 +928,17 @@
         <div class="c" data-l="Big product list lookup"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Priority setup"><span class="ok" role="img" aria-label="Included"></span></div>
         <div class="c" data-l="Monthly call review"><span class="ok" role="img" aria-label="Included"></span></div>
+        <div class="c buy"><button type="button" class="buy-btn" data-plan="pro">Pay for Pro by card</button></div>
       </div>
     </div>
     <ul class="terms">
-      <li><b>Free for one week</b><span>The first businesses try Kevin free for a week. Nothing to pay to start.</span></li>
-      <li><b>Monthly, cancel any time</b><span>Paid monthly by EFT, in advance: we invoice on the 1st and it's due by the 7th. Your first invoice covers only the days from your setup day to the end of that month; from the next 1st it's the normal monthly invoice. No long contract. To cancel, email us before the 25th: the month you've already paid for runs to its end, and you won't get next month's invoice. Extra minutes from your last month come on one final invoice.</span></li>
+      <li><b>25% off your first month</b><span>For businesses in the first group, when you join the early-access list. After that it's your package's normal monthly price.</span></li>
+      <li><b>Monthly, cancel any time</b><span>Your setup and first month are invoiced by EFT when setup starts, and your first month runs from your setup day. After that it's paid monthly by EFT, in advance: we invoice on the 1st and it's due by the 7th. Your first EFT invoice covers only the days from the end of your first month to the end of that calendar month; from the next 1st it's the normal monthly invoice. No long contract. To cancel, email us before the 25th: the month you've already paid for runs to its end, and you won't get next month's invoice. Extra minutes from your last month come on one final invoice.</span></li>
       <li><b>If an invoice isn't paid</b><span>Kevin is paused from the 8th and callers hear a short "please call back later" message. If it's still unpaid at the end of the 14th, your account is cancelled and Kevin is removed. You still pay for the days Kevin worked that month and any extra minutes, but no late fees and no interest. We'll email you how to switch your call forwarding off.</span></li>
-      <li><b>R999 setup, once</b><span>Covers setting up your calls and teaching Kevin your business (R1,999 for a big product catalogue). Paid only if you carry on after the free week. If a cancelled account comes back later, setup is charged again.</span></li>
+      <li><b>R999 setup, once</b><span>Covers setting up your calls and teaching Kevin your business (R1,999 for a big product catalogue). Paid once, with your first card payment or your first invoice. If you need the big product catalogue setup, we invoice the extra R1,000 before we start. If a cancelled account comes back later, setup is charged again.</span></li>
       <li><b>Extra minutes: R4.50 per minute</b><span>Each extra minute after your package's minutes. For example, 100 extra minutes = R450. Kevin keeps answering, and extra minutes are added to your next monthly invoice.</span></li>
     </ul>
-    <p class="note">Calls a month and a day are estimates, based on an average call of about 2.5 minutes over a 30-day month. Longer calls use more minutes, so you'd get fewer calls. Kevin opens to a small group of businesses first. <a href="#early">Join the early-access list</a> for your free week.</p>
+    <p class="note">Calls a month and a day are estimates, based on an average call of about 2.5 minutes over a 30-day month. Longer calls use more minutes, so you'd get fewer calls. Kevin opens to a small group of businesses first. <a href="#early">Join the early-access list</a> to reserve your place. Your first month is 25% off.</p>
   </div>
 </section>
 
@@ -748,8 +953,8 @@
       <details><summary>What counts as a call minute?</summary><p>Time Kevin is connected to a caller, counted per call and rounded up to the next full minute. Rings and calls nobody answers don't count. You get an email when you've used 80% of your minutes.</p></details>
       <details><summary>What if a caller wants to speak to a person?</summary><p>During your staff hours Kevin puts them straight through to your team with a short summary. After hours he takes a message and tells them when you'll call back.</p></details>
       <details><summary>Can Kevin sell what I sell?</summary><p>Service businesses that book appointments or quote standard prices, and businesses that sell plans or contracts, come first. For shops with lots of stock, Kevin takes the order and you confirm it. He learns your price list, services, hours and common questions at setup, and looks up big product lists during the call instead of guessing.</p></details>
-      <details><summary>What does it cost?</summary><p>Starter is R1,999 a month for 450 call minutes (about 180 calls, 6 a day), Growth R5,999 for 1,500 (about 600 calls, 20 a day) and Pro R10,999 for 2,250 (about 900 calls, 30 a day), based on an average call of about 2.5 minutes. Extra minutes are R4.50 per minute after your package's minutes (100 extra minutes = R450). Setup is R999 once (R1,999 for a big product catalogue), paid only if you carry on after the free week. It's monthly by EFT, paid in advance (invoiced on the 1st, due by the 7th; your first month is charged only from your setup day), and you can cancel any time.</p></details>
-      <details><summary>When can I start?</summary><p>Yesly is in final testing in South Africa. <a href="#early">Join the early-access list</a> and you'll hear first when the free weeks open.</p></details>
+      <details><summary>What does it cost?</summary><p>Starter is R1,999 a month for 450 call minutes (about 180 calls, 6 a day), Growth R5,999 for 1,500 (about 600 calls, 20 a day) and Pro R10,999 for 2,250 (about 900 calls, 30 a day), based on an average call of about 2.5 minutes. Extra minutes are R4.50 per minute after your package's minutes (100 extra minutes = R450). Setup is R999 once (R1,999 for a big product catalogue), paid with your first card payment or first invoice. Businesses in the first group get 25% off their first month. After your first month it's monthly by EFT, paid in advance (invoiced on the 1st, due by the 7th), and you can cancel any time. All prices are in rand. Read the full <a href="terms.html">terms</a>.</p></details>
+      <details><summary>When can I start?</summary><p>Yesly is in final testing in South Africa. <a href="#early">Join the early-access list</a> for free to reserve your place in the first group. Your first month is 25% off, and we email you before setup starts.</p></details>
     </div>
   </div>
 </section>
@@ -760,10 +965,10 @@
       <h2>Be one of the first businesses on Yesly</h2>
       <p class="lead">Kevin opens to a small group of South African businesses first. Join the list and we'll email you before launch.</p>
       <ul class="perks">
-        <li>A free one-week trial</li>
+        <li>25% off your first month</li>
         <li>A place in the first group of businesses</li>
         <li>Only emails about what you picked</li>
-        <li>No payment and nothing to sign now</li>
+        <li>Joining the list is free: no payment and nothing to sign</li>
       </ul>
       <p class="reach">Questions? Email <a href="mailto:info@yesly.co.za">info@yesly.co.za</a> or call <a href="tel:+27640484973">064 048 4973</a>. You can also find us on <a href="https://www.instagram.com/yesly.ai/" rel="noopener" target="_blank">Instagram</a> and <a href="https://www.facebook.com/profile.php?id=61559697985363" rel="noopener" target="_blank">Facebook</a>.</p>
     </div>
@@ -794,16 +999,47 @@
   <div class="wrap">
     <h2 id="close-h">Coming <span>soon.</span></h2>
     <div>
-      <p class="lead">Yesly is in final testing in South Africa. Join the early-access list and be one of the first businesses to have Kevin answer your calls and close the sale, free for a week.</p>
+      <p class="lead">Yesly is in final testing in South Africa. Join the early-access list and be one of the first businesses to have Kevin answer your calls and close the sale, with 25% off your first month.</p>
       <a class="btn main" href="#early">Get early access</a>
     </div>
   </div>
-  <footer><div class="wrap"><span><b>yesly</b> 2026, built in South Africa</span><span><a href="mailto:info@yesly.co.za">info@yesly.co.za</a></span><span><a href="tel:+27640484973">064 048 4973</a></span><span><a href="privacy.html">Privacy notice</a></span><span><a href="https://www.instagram.com/yesly.ai/" rel="noopener" target="_blank">Instagram</a></span><span><a href="https://www.facebook.com/profile.php?id=61559697985363" rel="noopener" target="_blank">Facebook</a></span></div></footer>
+  <footer><div class="wrap"><span><b>yesly</b> 2026, built in South Africa</span><span><a href="mailto:info@yesly.co.za">info@yesly.co.za</a></span><span><a href="tel:+27640484973">064 048 4973</a></span><span><a href="terms.html">Terms</a></span><span><a href="privacy.html">Privacy notice</a></span><span><a href="https://www.instagram.com/yesly.ai/" rel="noopener" target="_blank">Instagram</a></span><span><a href="https://www.facebook.com/profile.php?id=61559697985363" rel="noopener" target="_blank">Facebook</a></span></div></footer>
 </section>
 
 <script src="demo-lines.js"></script>
+<dialog id="pay" aria-labelledby="pay-h">
+  <div class="pay-in">
+    <button type="button" class="pay-x" data-close aria-label="Close">&times;</button>
+    <form id="payform" novalidate>
+      <h2 id="pay-h">Pay for <span id="payplan"></span></h2>
+      <p class="pay-test" id="paytest" hidden>TEST MODE: use a Paystack test card. No real money is charged.</p>
+      <dl class="pay-sum">
+        <div><dt>First month, 25% off <s id="paywas"></s></dt><dd id="payfirst"></dd></div>
+        <div><dt>Setup, once</dt><dd id="paysetup"></dd></div>
+        <div class="tot"><dt>Pay today</dt><dd id="paytotal"></dd></div>
+      </dl>
+      <p class="pay-note">After the first month it is the normal monthly price, billed by EFT, cancel any time. You pay on Paystack's secure page, so we never see your card details. Yesly is in final testing: your place in the first group is reserved and we email you before setup starts.</p>
+      <div class="pay-fields">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Business name<input name="business" autocomplete="organization" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="agree"><input type="checkbox" name="agree"> <span>I accept the <a href="terms.html" target="_blank" rel="noopener">terms</a> and have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+      <p id="paymsg" role="status"></p>
+      <button type="submit" id="paygo" class="pay-go">Continue to payment</button>
+    </form>
+    <div id="paydone" hidden>
+      <h2>Thank you, payment received</h2>
+      <p>Paystack will email a receipt to <b id="payemail"></b>. Reference: <b id="payref"></b>.</p>
+      <p>We will email you before setup starts. Questions: <a href="mailto:info@yesly.co.za">info@yesly.co.za</a>.</p>
+      <button type="button" class="pay-go" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
 <script src="call.js"></script>
 <script src="form-config.js"></script>
+<script src="pay-config.js"></script>
+<script src="pay.js"></script>
 <script>
 (() => {
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -909,6 +1145,84 @@
       })(t0);
     }, {threshold:.4}).observe(board);
   }
+})();
+</script>
+<script>
+// spec pass 21 Dec: sliding nav indicator, mobile menu, sticky offer, scroll reveals
+(() => {
+  const nav = document.querySelector("nav"), box = nav.querySelector(".links"), pill = nav.querySelector(".pill");
+  const links = [...box.querySelectorAll(":scope > a:not(.panel-go)")];
+  const btn = nav.querySelector(".menu-btn");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let active = null, raf = 0;
+  function place(a) {
+    cancelAnimationFrame(raf);
+    if (!a) { pill.classList.remove("on"); return; }
+    raf = requestAnimationFrame(() => {
+      const b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (!r.width) return;
+      pill.style.width = r.width + "px";
+      pill.style.transform = "translateX(" + (r.left - b.left).toFixed(1) + "px)";
+      pill.classList.add("on");
+    });
+  }
+  function setActive(a) { active = a; links.forEach(l => l.classList.toggle("is-active", l === a)); place(a); }
+  const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const seen = new Map();
+  if ("IntersectionObserver" in window) {
+    const track = new IntersectionObserver(es => {
+      es.forEach(e => seen.set(e.target.id, e.isIntersecting));
+      const hit = [...seen].filter(([, v]) => v).map(([k]) => k).pop();
+      setActive(hit && byId.has(hit) ? byId.get(hit) : null);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id], .close[id], #top").forEach(s => track.observe(s));
+  }
+  links.forEach(a => {
+    a.addEventListener("click", () => { setActive(a); nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+    if (fine) a.addEventListener("mouseenter", () => place(a));
+  });
+  if (fine) box.addEventListener("mouseleave", () => place(active));
+  addEventListener("resize", () => { clearTimeout(box._t); box._t = setTimeout(() => place(active), 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(active));
+  const edge = () => nav.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", edge, { passive: true }); edge();
+
+  // mobile menu
+  const close = () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", () => { const on = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(on)); });
+  box.querySelector(".panel-go").addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) close(); });
+
+  // sticky offer steps aside at the sign-up form
+  const sticky = document.querySelector(".sticky-cta"), early = document.querySelector("#early");
+  if (sticky && early && "IntersectionObserver" in window)
+    new IntersectionObserver(es => sticky.classList.toggle("away", es[0].isIntersecting), { threshold: .05 }).observe(early);
+
+  // reveal on scroll (off for reduced motion; content is visible without script)
+  if (!calm && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll("main section .wrap > :is(h2, .lead, .plans, .versus, .terms, .report, .board, .log, .join, .qs, .dial, .ways, .note, .pain, .flow, .rules, .wins)");
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -60px 0px" });
+    targets.forEach((t, i) => { t.classList.add("reveal"); t.style.setProperty("--d", (i % 3) * 100 + "ms"); io.observe(t); });
+  }
+})();
+</script>
+<script>
+// liquid pass: nav switches to dark glass over dark sections; light follows the pointer on the nav
+(() => {
+  const nav = document.querySelector("nav");
+  const darks = [...document.querySelectorAll(".rulebook, .line, .close")];
+  let queued = false;
+  function check() {
+    queued = false;
+    const r = nav.getBoundingClientRect(), mid = r.top + r.height / 2;
+    nav.classList.toggle("dark", darks.some(d => { const b = d.getBoundingClientRect(); return b.top <= mid && b.bottom >= mid; }));
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); check();
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches)
+    nav.addEventListener("pointermove", e => { const r = nav.getBoundingClientRect(); nav.style.setProperty("--mx", (e.clientX - r.left) + "px"); nav.style.setProperty("--my", (e.clientY - r.top) + "px"); });
 })();
 </script>
 </body>
